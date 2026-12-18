@@ -18,3 +18,7 @@ Each artwork is one line in the `ART` list near the bottom of `index.html`:
 ```
 
 Put `slug.jpg` in both `images/full` and `images/thumb`. Categories: horror, manga, portrait, myth, concept, figure, color, sculpture.
+
+
+## Rooms
+The five curated rooms are defined in `COLLECTIONS` in index.html. Each artwork belongs to exactly one room; the museum hangs them in room order.
