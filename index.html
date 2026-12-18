@@ -470,7 +470,7 @@ function makePerson(){const g=new THREE.Group(),s=rnd(.82,1.04),skin=toon(any(SK
 const spots=ART.map((_,i)=>{const side=i%2===0?-1:1;return{z:START-Math.floor(i/2)*GAP-(side===1?GAP/2:0),side}});
 function lookSpot(){const s=any(spots);return{pos:new THREE.Vector3(s.side*rnd(1.2,1.8),0,s.z+(Math.random()<.5?-1:1)*rnd(1.7,2.4)),face:s.side<0?-Math.PI/2:Math.PI/2}}
 const people=[];
-function startWalk(p){const s=lookSpot();p.state='walk';p.target.copy(s.pos);p.next=s.face}
+function startWalk(p){const s=lookSpot();p.state='walk';p.target.copy(s.pos);p.next=s.face;p.walkT=0}
 for(let i=0;i<10;i++){const p=makePerson();const s=lookSpot();p.g.position.copy(s.pos);p.g.rotation.y=s.face;p.state=any(['stare','photo','point','stare']);p.timer=rnd(2,10);people.push(p)}
 // chatting pairs and bench sitters
 for(let i=0;i<2;i++){const z=START-(Math.floor(rnd(2,ART.length-3))+.5)*GAP/2,x=(i%2?1:-1)*1.9;for(const d of[-1,1]){const p=makePerson();p.g.position.set(x+d*.45,0,z);p.g.rotation.y=d>0?-Math.PI/2:Math.PI/2;p.state='chat';p.fixed=true;people.push(p)}}
@@ -479,11 +479,32 @@ const kid=makePerson();kid.g.scale.setScalar(.6);kid.g.position.set(0,0,START-6)
 function pose(p,{legs=0,arms=0,armR=null,armL=null,head=0,sit=false}){
   p.legL.rotation.x=sit?-1.5:legs;p.legR.rotation.x=sit?-1.5:-legs;p.body.position.y=sit?-.32:0;
   p.armL.rotation.x=armL??-arms;p.armR.rotation.x=armR??arms;p.head.rotation.y=head}
-function updatePeople(dt){for(const p of people){p.t+=dt;const t=p.t;p.phone.visible=false;p.armL.rotation.z=0;p.armR.rotation.z=0;
-  if(p.state==='walk'){const d=p.target.clone().sub(p.g.position);d.y=0;const dist=d.length();
-    if(dist<.08){p.state=p.kid?'walk':any(['stare','stare','photo','point','stare']);p.timer=rnd(4,11);p.g.rotation.y=p.next;if(p.kid)startWalk(p);continue}
+const OBST=[];
+ART.forEach((_,i)=>{const side=i%2===0?-1:1;const z=START-Math.floor(i/2)*GAP-(side===1?GAP/2:0);OBST.push({x:side*ART_X,z,r:.72})});
+for(let z=START-GAP*3;z>HALL_END+6;z-=GAP*6)for(const dz of[-.95,0,.95])OBST.push({x:-1.9,z:z+dz,r:.62});
+OBST.push({x:0,z:4.2,r:0,box:[2.95,.4]});
+const PR=.34,_cam={x:0,z:0,r:.55};
+function obstaclesFor(p){_cam.x=camera.position.x;_cam.z=camera.position.z;const list=[_cam];
+  for(const o of OBST)if(Math.abs(o.z-p.g.position.z)<4)list.push(o);
+  for(const q of people)if(q!==p&&Math.abs(q.g.position.z-p.g.position.z)<3)list.push({x:q.g.position.x,z:q.g.position.z,r:PR*(q.kid?.7:1),q});
+  return list}
+function steer(p,d){const P=p.g.position;let ax=0,az=0;
+  for(const o of obstaclesFor(p)){let ox=o.x,oz=o.z;if(o.box){ox=Math.max(o.x-o.box[0],Math.min(o.x+o.box[0],P.x));oz=Math.max(o.z-o.box[1],Math.min(o.z+o.box[1],P.z))}
+    const dx=P.x-ox,dz=P.z-oz,dist=Math.hypot(dx,dz)||.001,R=o.r+PR+.9;if(dist>R)continue;
+    if(dx*d.x+dz*d.z>0)continue;const w=(R-dist)/R;const nx=dx/dist,nz=dz/dist;
+    const side=(d.x*nz-d.z*nx)>0?1:-1;ax+=nx*w*1.6+(-nz*side)*w*1.4;az+=nz*w*1.6+(nx*side)*w*1.4}
+  d.x+=ax;d.z+=az;d.y=0;const l=Math.hypot(d.x,d.z)||1;d.x/=l;d.z/=l}
+function separate(){for(const p of people){if(p.fixed)continue;const P=p.g.position;
+  for(const o of obstaclesFor(p)){let ox=o.x,oz=o.z;if(o.box){ox=Math.max(o.x-o.box[0],Math.min(o.x+o.box[0],P.x));oz=Math.max(o.z-o.box[1],Math.min(o.z+o.box[1],P.z))}
+    const dx=P.x-ox,dz=P.z-oz,dist=Math.hypot(dx,dz)||.001,min=o.r+PR*(p.kid?.7:1);if(dist>=min)continue;
+    const push=(min-dist)*(o.q&&!o.q.fixed?.5:1);P.x+=dx/dist*push;P.z+=dz/dist*push;
+    if(o.q&&!o.q.fixed){o.q.g.position.x-=dx/dist*push;o.q.g.position.z-=dz/dist*push}}
+  P.x=Math.max(-ROPE+.45,Math.min(ROPE-.45,P.x))}}
+function updatePeople(dt){separate();for(const p of people){p.t+=dt;const t=p.t;p.phone.visible=false;p.armL.rotation.z=0;p.armR.rotation.z=0;
+  if(p.state==='walk'){const d=p.target.clone().sub(p.g.position);d.y=0;const dist=d.length();p.walkT=(p.walkT||0)+dt;
+    if(dist<.12||p.walkT>14){p.state=p.kid?'walk':any(['stare','stare','photo','point','stare']);p.timer=rnd(4,11);p.g.rotation.y=p.next;if(p.kid)startWalk(p);continue}
     const want=Math.atan2(d.x,d.z);let dr=((want-p.g.rotation.y+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;p.g.rotation.y+=dr*Math.min(1,dt*6);
-    p.g.position.addScaledVector(d.normalize(),Math.min(dist,p.speed*dt));const sw=Math.sin(t*p.speed*6)*.55;
+    d.normalize();steer(p,d);p.g.position.addScaledVector(d,Math.min(dist,p.speed*dt));const sw=Math.sin(t*p.speed*6)*.55;
     pose(p,{legs:sw,arms:sw*.8});p.body.position.y=Math.abs(Math.cos(t*p.speed*6))*.04;continue}
   if(!p.fixed){p.timer-=dt;if(p.timer<=0){startWalk(p);continue}}
   switch(p.state){
