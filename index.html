@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shikhar Bhandari — Charcoal & Ink Illustration</title>
+<meta name="description" content="Portfolio of Shikhar Bhandari, a traditional artist from India working in charcoal, graphite, pen and ink. Horror illustration, portraits, manga ink work and mythology. Open for commissions.">
+<meta property="og:title" content="Shikhar Bhandari — Charcoal & Ink Illustration">
+<meta property="og:description" content="Hand-drawn horror, portraits, manga ink and mythology. Open for commissions from January 2027.">
+<meta property="og:image" content="images/full/dragon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0e0d0c;--panel:#171513;--ink:#ece6dc;--muted:#9a9187;--line:#2a2622;--red:#c8312b}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1320px;margin:0 auto;padding:0 28px}
+  header.top{position:sticky;top:0;z-index:20;background:rgba(14,13,12,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .mark{font:600 22px/1 "Cormorant Garamond",serif;letter-spacing:.02em;text-decoration:none}
+  nav a{margin-left:28px;font-size:14px;color:var(--muted);text-decoration:none}
+  nav a:hover{color:var(--ink)}
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:72px 0 80px}
+  .hero h1{font:500 clamp(44px,6vw,84px)/1 "Cormorant Garamond",serif;letter-spacing:-.01em}
+  .hero h1 em{color:var(--red);font-style:italic}
+  .hero p{max-width:520px;margin-top:24px;color:var(--muted);font-size:17px}
+  .hero .cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:12px 22px;border:1px solid var(--ink);text-decoration:none;font-size:14px;letter-spacing:.04em}
+  .btn.fill{background:var(--ink);color:var(--bg)}
+  .btn:hover{opacity:.85}
+  .hero-art{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .hero-art img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;cursor:zoom-in}
+  .hero-art img:first-child{grid-row:span 2;aspect-ratio:auto;height:100%}
+  .status{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-bottom:22px}
+  .status i{width:8px;height:8px;border-radius:50%;background:#5fb36b}
+  section{padding:56px 0}
+  h2{font:500 40px/1.1 "Cormorant Garamond",serif;margin-bottom:8px}
+  .sub{color:var(--muted);margin-bottom:30px}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
+  .filters button{background:none;border:1px solid var(--line);color:var(--muted);padding:8px 16px;font:500 13px Inter,sans-serif;cursor:pointer;border-radius:999px}
+  .filters button.on,.filters button:hover{border-color:var(--ink);color:var(--ink)}
+  .grid{columns:4 260px;column-gap:18px}
+  .card{break-inside:avoid;margin-bottom:18px;cursor:zoom-in;position:relative;background:var(--panel)}
+  .card img{width:100%;display:block;transition:opacity .3s}
+  .card:hover img{opacity:.82}
+  .card .cap{padding:10px 2px 4px}
+  .card .cap b{display:block;font:600 19px/1.2 "Cormorant Garamond",serif}
+  .card .cap span{font-size:12px;color:var(--muted);letter-spacing:.03em}
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:56px;border-top:1px solid var(--line)}
+  .about p{color:var(--muted);margin-bottom:16px}
+  .about ul{list-style:none;columns:2;margin-top:10px}
+  .about li{padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .services{border-top:1px solid var(--line)}
+  .svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+  .svc div{background:var(--panel);padding:26px;border:1px solid var(--line)}
+  .svc h3{font:600 22px/1.2 "Cormorant Garamond",serif;margin-bottom:8px}
+  .svc p{color:var(--muted);font-size:14px}
+  .svc .price{margin-top:16px;font-size:13px;color:var(--ink)}
+  .steps{margin-top:26px;color:var(--muted);font-size:14px}
+  .contact{border-top:1px solid var(--line);text-align:center;padding:80px 0}
+  .contact .links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:26px}
+  footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:13px;text-align:center}
+  .lb{position:fixed;inset:0;background:rgba(8,7,6,.96);z-index:50;display:none;grid-template-columns:1fr 360px}
+  .lb.open{display:grid}
+  .lb .stage{display:flex;align-items:center;justify-content:center;padding:28px;min-height:0}
+  .lb .stage img{max-width:100%;max-height:calc(100vh - 56px);object-fit:contain}
+  .lb aside{background:var(--panel);padding:44px 32px;overflow:auto;border-left:1px solid var(--line)}
+  .lb aside h3{font:500 34px/1.1 "Cormorant Garamond",serif;margin-bottom:14px}
+  .lb aside .meta{font-size:13px;color:var(--muted);margin-bottom:20px;line-height:1.8}
+  .lb aside .meta b{color:var(--ink);font-weight:500}
+  .lb aside p{color:#cfc7bb;font-size:15px}
+  .lb .x,.lb .nav{position:absolute;background:none;border:0;color:var(--ink);cursor:pointer;font:300 34px/1 Inter,sans-serif;padding:10px 16px}
+  .lb .x{top:10px;right:370px}
+  .lb .prev{left:6px;top:50%}.lb .next{right:370px;top:50%}
+  @media (max-width:900px){
+    .hero,.about{grid-template-columns:1fr;gap:36px}
+    nav a{margin-left:16px}
+    .lb{grid-template-columns:1fr;grid-template-rows:1fr auto}
+    .lb aside{max-height:38vh;border-left:0;border-top:1px solid var(--line);padding:22px}
+    .lb .x,.lb .next{right:6px}
+    .about ul{columns:1}
+  }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="mark" href="#">Shikhar Bhandari</a>
+  <nav><a href="#work">Work</a><a href="#about">About</a><a href="#services">Commissions</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <div class="status"><i></i>Open for commissions from 1 January 2027</div>
+    <h1>Charcoal, ink<br>&amp; <em>nightmares</em>,<br>drawn by hand.</h1>
+    <p>I'm Shikhar Bhandari, a traditional illustrator from India. Every piece here is made on paper with charcoal, graphite, pen and ink, or coloured pencil. No AI, no digital painting. I draw horror, realistic portraits, manga and anime characters, and Indian mythology.</p>
+    <div class="cta"><a class="btn fill" href="#work">View the work</a><a class="btn" href="#services">Commission a piece</a></div>
+  </div>
+  <div class="hero-art" id="heroArt"></div>
+</div>
+
+<section id="work"><div class="wrap">
+  <h2>Selected work</h2>
+  <p class="sub">Click any piece to see it larger, with its medium and story.</p>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section id="about"><div class="wrap about">
+  <div>
+    <h2>About</h2>
+    <p>I've been drawing for years with the simplest tools: a pencil, a fineliner, a stick of charcoal and a sheet of paper. My work leans dark. I love the texture of charcoal for horror and portraits, and the precision of pen and ink for dense, detailed linework inspired by manga artists like Junji Ito and Kentaro Miura.</p>
+    <p>Alongside the dark work I draw devotional art of Ganesha and Hanuman, surreal concept pieces, and small hand-painted clay figures.</p>
+  </div>
+  <div>
+    <h2>Tools &amp; skills</h2>
+    <ul>
+      <li>Charcoal</li><li>Graphite pencil</li><li>Pen &amp; ink, fineliner</li><li>Brush pen &amp; marker</li>
+      <li>Coloured pencil</li><li>Stippling</li><li>Acrylic &amp; poster colour</li><li>Air-dry clay</li>
+      <li>Realistic portraiture</li><li>Anatomy &amp; expression</li><li>Character design</li><li>Horror illustration</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="services" class="services"><div class="wrap">
+  <h2>Commissions</h2>
+  <p class="sub">Starting prices. Final price depends on size, detail and deadline.</p>
+  <div class="svc">
+    <div><h3>Portrait from your photo</h3><p>Realistic charcoal or graphite portrait of a person, pet or character.</p><div class="price">from $40 · ₹3,400</div></div>
+    <div><h3>Horror illustration</h3><p>Original dark artwork in charcoal or ink: creatures, ghosts, book or album art.</p><div class="price">from $50 · ₹4,200</div></div>
+    <div><h3>Anime &amp; manga in ink</h3><p>Your favourite character, or your own, in detailed manga-style ink.</p><div class="price">from $30 · ₹2,500</div></div>
+    <div><h3>Tattoo design</h3><p>A hand-drawn, tattoo-ready design with clean linework.</p><div class="price">from $35 · ₹3,000</div></div>
+    <div><h3>Devotional art</h3><p>Ganesha, Hanuman, Shiva and more, in pencil, ink or colour.</p><div class="price">from $45 · ₹3,800</div></div>
+  </div>
+  <p class="steps">How it works: message me your idea, size and deadline → I send a quote → you approve a sketch → you get a high-resolution scan. The original drawing can be shipped at extra cost.</p>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+  <h2>Let's make something dark and beautiful</h2>
+  <p class="sub">Message me on any of these and I'll reply with a quote.</p>
+  <div class="links">
+    <a class="btn fill" href="https://www.behance.net/shikharbhandari1" target="_blank" rel="noopener">Behance</a>
+    <a class="btn" href="https://www.artstation.com/shikhar2412" target="_blank" rel="noopener">ArtStation</a>
+    <a class="btn" href="https://www.deviantart.com/shikharb" target="_blank" rel="noopener">DeviantArt</a>
+  </div>
+</div></section>
+</main>
+
+<footer>© <span id="yr"></span> Shikhar Bhandari · All artwork hand-drawn · Fan art characters belong to their creators</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true">
+  <div class="stage"><img id="lbImg" alt=""></div>
+  <aside><h3 id="lbTitle"></h3><div class="meta" id="lbMeta"></div><p id="lbDesc"></p></aside>
+  <button class="x" id="lbX" aria-label="Close">×</button>
+  <button class="nav prev" id="lbPrev" aria-label="Previous">‹</button>
+  <button class="nav next" id="lbNext" aria-label="Next">›</button>
+</div>
+
+<script>
+const ART=[
+["dragon","Coiled Dragon","Pen and ink on paper","myth","A serpentine dragon wound through swirling cloud and wave patterns. Built up entirely from fine ink lines and scale-by-scale hatching, it's one of my most detailed pieces."],
+["hollow-skull","The Hollow","Charcoal on paper","horror","A skull-like face dissolving into smoke and shadow. Soft charcoal blending gives the empty eyes and gaping mouth their depth."],
+["guts","The Black Swordsman","Ink and red acrylic on paper","manga","Fan art of Guts in the Berserker Armor from Kentaro Miura's Berserk. Dense ink hatching against a flat blood-red ground."],
+["pi-eye","Infinite Sight","Graphite on paper","concept","A realistic eye with π in the iris, set on a page of hand-written digits of pi. A meditation on infinity and the way we see."],
+["jack-sparrow","Captain Jack Sparrow","Charcoal on paper","portrait","Fan portrait of Captain Jack Sparrow. Charcoal for the deep kohl-lined eyes, with fine pencil for dreadlocks, beads and trinkets."],
+["ganesha","Ganesha","Coloured pencil and ink on paper","myth","Lord Ganesha in blue, gold and pink, surrounded by ornamental swirls. My most colourful piece, layered slowly in coloured pencil."],
+["grinning-witch","The Grin","Charcoal on paper","horror","A hooded old woman with an unsettling, too-wide smile. Pushed darks and sharp highlights make the face loom out of the page."],
+["luffy","Gear Five","Pen and ink on paper","manga","Fan art of Luffy's Gear 5 form from One Piece, drawn in a bold manga ink style with cloud-like hair and screen-tone hatching."],
+["hanuman","Ram Bhakt Hanuman","Graphite on paper","myth","Hanuman seated in meditation, wrapped in a halo of the word राम written again and again by hand."],
+["joker","Why So Serious","Charcoal on paper","portrait","Fan portrait of the Joker. Loose, smudged charcoal echoes the cracked, smeared make-up."],
+["uzumaki","Spiral Fixation","Pen and ink on paper","manga","A tribute to Junji Ito's Uzumaki. Precise ink lines carry the body-horror twist of a face splitting into new eyes."],
+["veiled-woman","The Veiled One","Pen and ink on paper","horror","A hooded woman with a third eye on her brow, tattooed hands and clawed fingers reaching from the dark. Heavy ink fills and fine ornament."],
+["walter-white","Heisenberg","Charcoal on paper","portrait","Fan portrait of Walter White from Breaking Bad. Low-key lighting picked out in charcoal and a kneaded eraser."],
+["scream","The Scream","Charcoal on paper","horror","A long-haired spectre mid-shriek. Loose charcoal strokes and smudges give it a raw, half-seen quality."],
+["dandadan","Dandadan","Pen and ink on paper","manga","Fan art from Dandadan, with the title lettered across the top in rough brush strokes and a frenzy of speed lines."],
+["hand-face","Hand of Fate","Charcoal and graphite on paper","concept","A face trapped inside an open hand. A surreal piece about identity and being held by something bigger than you."],
+["fallen-angel","Fallen","Ink and red acrylic on paper","horror","A winged figure plunging through a field of red, feathers drawn one by one in ink."],
+["demon","The Horned One","Charcoal on paper","horror","A horned demon twisting through black smoke, drawn with expressive charcoal and white highlights scratched back in."],
+["bearded-man","Stare","Charcoal on paper","portrait","A realistic portrait study focused on the intensity of the eyes, with hair and beard built up in layered charcoal."],
+["spiral-girl","Spiral Eye","Pen and ink on paper","manga","Another Junji Ito tribute: a girl whose eye has become a whirlpool spiral, with dense crosshatching behind her."],
+["crystal-ball","Change Your Perspective","Charcoal on paper","concept","A hand holds a crystal ball that flips the misty forest behind it upside down. Every reflection inside the glass is drawn by hand."],
+["toji","Toji","Pen and ink on paper","manga","Fan art of Toji Fushiguro from Jujutsu Kaisen, all muscle and motion, in heavy ink with a dry-brush feel."],
+["balloon-twins","Two","Charcoal on paper","horror","Two small ghostly figures holding a black balloon, half lost in a charcoal fog."],
+["anime-girl","After the Fight","Pen, ink and graphite on paper","manga","An anime-style girl with tears and ink splatter across her face, mixing clean manga linework with soft pencil shading."],
+["stipple-woman","Neon Noir","Ink stippling and marker on black paper","color","A pin-up figure built entirely from thousands of ink dots, outlined in yellow and red."],
+["monkey-warrior","Monkey King","Pen and ink on paper","myth","A fierce monkey warrior with a wild mane and ornate armour, drawn in white-on-black style with dense ink hatching."],
+["library","She Was Right","Pen and ink on paper","horror","A comic-style horror panel set in a library. The text bubbles tell a story the picture quietly contradicts."],
+["melting-face","Melt","Pen and ink on paper","horror","A screaming face melting apart, with eyeballs and flesh sliding loose. Body horror in bold black and white."],
+["top-hat","Smoke & Grin","Pen and ink on paper","horror","A grinning figure in a top hat with a cigarette and a ghostly smoke wisp. Patterned clothing done in fine ink line."],
+["haloed","Chained Saint","White ink on black paper","horror","A haloed girl in chains surrounded by reaching pale hands. Inverted white-on-black linework."],
+["eclipse","Eclipse","Charcoal on paper","concept","A black sun with its corona over a cratered moon. Pure charcoal with highlights lifted out."],
+["crawling","She Crawls","Charcoal on paper","horror","A long-haired figure crawling out of the dark, inspired by J-horror films."],
+["hooded-smile","Smile","Charcoal on paper","horror","A hooded girl whose sweet face turns wrong around the mouth."],
+["spooky-skeleton","Spooky Scary Skeleton","Graphite and charcoal on paper","horror","A smooth, alien-like skull rendered with soft graphite gradients."],
+["venom","Symbiote","Charcoal and white pencil on paper","portrait","Fan art of Eddie Brock half-consumed by Venom, splitting realistic portraiture and glossy monster texture down the middle."],
+["ben-stiller","Portrait Study","Graphite on paper","portrait","A realistic graphite portrait study focused on likeness, soft skin tones and lighting."],
+["bindi","Mischief","Graphite and red pencil on paper","portrait","A playful woman with a bindi, nose ring and wide, sideways glance. Graphite with a single touch of red."],
+["red-dress","Red","Graphite and red coloured pencil on paper","color","A figure taking a mirror selfie, in graphite with the dress picked out in saturated red."],
+["bairan","बैरण (Bairan)","Pen and ink on paper","concept","Two halves of two faces split by a black column, titled in Devanagari. A study in contrast and duality."],
+["jester","The Jester","Ink and red marker on paper","color","A melancholy jester with a red-and-black cap, framed by a bold red outline like a sticker."],
+["jester-sheet","Jester Sketchbook","Ink, marker and coloured pencil on black paper","color","A sheet of jester characters, including a full-length figure study of a shirtless jester with red cap and trousers."],
+["scarecrow","Scarecrow","Pen and ink on paper","horror","A lonely scarecrow in a grass field under falling rain, drawn in fine ink with vertical hatching for the rain."],
+["ghost-skull","Burning Skull","Pen on sketchbook paper","horror","A loose sketchbook study of a flaming skull, full of searching lines. Dated 2023."],
+["her-back","Her Back","Charcoal on paper","figure","A figure study of a woman's bare back in soft charcoal light and shadow."],
+["arch","Arch","Charcoal on paper","figure","A woman arching backwards, head thrown back. A study of form, fabric and tension."],
+["reading","Reading","Graphite on paper","figure","A woman curled up reading in soft afternoon light, rendered in gentle graphite tones."],
+["draped","Draped","Charcoal on paper","figure","A figure study in draped fabric, focusing on folds and the way cloth catches light."],
+["penguin","Painter Penguin","Hand-painted air-dry clay","sculpture","A tiny clay penguin artist with a yellow beret, brush and palette. Sculpted and painted by hand."],
+["panda","Panda","Hand-painted air-dry clay","sculpture","A small clay panda with pink cheeks and paws, sculpted and painted by hand."],
+["spider-keychain","Spider Keychain","Hand-painted air-dry clay","sculpture","A miniature Spider-Man head made into a keychain."]
+];
+const CATS={all:"All",horror:"Horror",manga:"Manga & Anime",portrait:"Portraits",myth:"Mythology",concept:"Concept",figure:"Figure",color:"Colour",sculpture:"Clay"};
+const grid=document.getElementById('grid'),filters=document.getElementById('filters');
+let view=ART.slice(),idx=0;
+function render(cat){
+  view=cat==='all'?ART.slice():ART.filter(a=>a[3]===cat);
+  grid.innerHTML=view.map((a,i)=>`<figure class="card" data-i="${i}"><img loading="lazy" src="images/thumb/${a[0]}.jpg" alt="${a[1]} — ${a[2]}"><figcaption class="cap"><b>${a[1]}</b><span>${a[2]}</span></figcaption></figure>`).join('');
+}
+Object.entries(CATS).forEach(([k,v])=>{const b=document.createElement('button');b.textContent=v;b.dataset.c=k;if(k==='all')b.className='on';filters.appendChild(b)});
+filters.onclick=e=>{const b=e.target.closest('button');if(!b)return;[...filters.children].forEach(x=>x.classList.toggle('on',x===b));render(b.dataset.c)};
+render('all');
+const lb=document.getElementById('lb');
+function show(i){idx=(i+view.length)%view.length;const a=view[idx];
+  document.getElementById('lbImg').src=`images/full/${a[0]}.jpg`;document.getElementById('lbImg').alt=a[1];
+  document.getElementById('lbTitle').textContent=a[1];
+  document.getElementById('lbMeta').innerHTML=`<b>Medium</b><br>${a[2]}<br><b>Series</b><br>${CATS[a[3]]}`;
+  document.getElementById('lbDesc').textContent=a[4];lb.classList.add('open');document.body.style.overflow='hidden'}
+function close(){lb.classList.remove('open');document.body.style.overflow=''}
+grid.onclick=e=>{const c=e.target.closest('.card');if(c)show(+c.dataset.i)};
+document.getElementById('lbX').onclick=close;
+document.getElementById('lbPrev').onclick=()=>show(idx-1);
+document.getElementById('lbNext').onclick=()=>show(idx+1);
+lb.onclick=e=>{if(e.target===lb||e.target.classList.contains('stage'))close()};
+addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1)});
+const heroArt=document.getElementById('heroArt');
+['dragon','pi-eye','guts'].forEach(s=>{const i=document.createElement('img');i.src=`images/thumb/${s}.jpg`;i.alt=ART.find(a=>a[0]===s)[1];i.onclick=()=>{view=ART.slice();show(ART.findIndex(a=>a[0]===s))};heroArt.appendChild(i)});
+document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
