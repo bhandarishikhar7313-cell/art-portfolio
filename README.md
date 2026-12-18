@@ -1,6 +1,6 @@
 # Shikhar Bhandari — Art Portfolio
 
-A static portfolio site: `index.html` plus `images/full` (large, 2000px) and `images/thumb` (grid, 800px).
+A 3D walk-through museum built with three.js: `index.html` plus `images/artist.jpg`, `images/full` (large, 2000px) and `images/thumb` (grid, 800px).
 
 ## Deploy on Render
 

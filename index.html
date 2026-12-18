@@ -2,242 +2,373 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shikhar Bhandari — Charcoal & Ink Illustration</title>
-<meta name="description" content="Portfolio of Shikhar Bhandari, a traditional artist from India working in charcoal, graphite, pen and ink. Horror illustration, portraits, manga ink work and mythology. Open for commissions.">
-<meta property="og:title" content="Shikhar Bhandari — Charcoal & Ink Illustration">
-<meta property="og:description" content="Hand-drawn horror, portraits, manga ink and mythology. Open for commissions from January 2027.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Shikhar Bhandari — A Museum of Hand-Drawn Art</title>
+<meta name="description" content="Walk through a 3D museum of hand-drawn charcoal and ink art by Shikhar Bhandari.">
+<meta property="og:title" content="Shikhar Bhandari — A Museum of Hand-Drawn Art">
 <meta property="og:image" content="images/full/dragon.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#0e0d0c;--panel:#171513;--ink:#ece6dc;--muted:#9a9187;--line:#2a2622;--red:#c8312b}
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-  a{color:inherit}
-  .wrap{max-width:1320px;margin:0 auto;padding:0 28px}
-  header.top{position:sticky;top:0;z-index:20;background:rgba(14,13,12,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .mark{font:600 22px/1 "Cormorant Garamond",serif;letter-spacing:.02em;text-decoration:none}
-  nav a{margin-left:28px;font-size:14px;color:var(--muted);text-decoration:none}
-  nav a:hover{color:var(--ink)}
-  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:72px 0 80px}
-  .hero h1{font:500 clamp(44px,6vw,84px)/1 "Cormorant Garamond",serif;letter-spacing:-.01em}
-  .hero h1 em{color:var(--red);font-style:italic}
-  .hero p{max-width:520px;margin-top:24px;color:var(--muted);font-size:17px}
-  .hero .cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
-  .btn{display:inline-block;padding:12px 22px;border:1px solid var(--ink);text-decoration:none;font-size:14px;letter-spacing:.04em}
-  .btn.fill{background:var(--ink);color:var(--bg)}
-  .btn:hover{opacity:.85}
-  .hero-art{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .hero-art img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;cursor:zoom-in}
-  .hero-art img:first-child{grid-row:span 2;aspect-ratio:auto;height:100%}
-  .status{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-bottom:22px}
-  .status i{width:8px;height:8px;border-radius:50%;background:#5fb36b}
-  section{padding:56px 0}
-  h2{font:500 40px/1.1 "Cormorant Garamond",serif;margin-bottom:8px}
-  .sub{color:var(--muted);margin-bottom:30px}
-  .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
-  .filters button{background:none;border:1px solid var(--line);color:var(--muted);padding:8px 16px;font:500 13px Inter,sans-serif;cursor:pointer;border-radius:999px}
-  .filters button.on,.filters button:hover{border-color:var(--ink);color:var(--ink)}
-  .grid{columns:4 260px;column-gap:18px}
-  .card{break-inside:avoid;margin-bottom:18px;cursor:zoom-in;position:relative;background:var(--panel)}
-  .card img{width:100%;display:block;transition:opacity .3s}
-  .card:hover img{opacity:.82}
-  .card .cap{padding:10px 2px 4px}
-  .card .cap b{display:block;font:600 19px/1.2 "Cormorant Garamond",serif}
-  .card .cap span{font-size:12px;color:var(--muted);letter-spacing:.03em}
-  .about{display:grid;grid-template-columns:1fr 1fr;gap:56px;border-top:1px solid var(--line)}
-  .about p{color:var(--muted);margin-bottom:16px}
-  .about ul{list-style:none;columns:2;margin-top:10px}
-  .about li{padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
-  .services{border-top:1px solid var(--line)}
-  .svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-  .svc div{background:var(--panel);padding:26px;border:1px solid var(--line)}
-  .svc h3{font:600 22px/1.2 "Cormorant Garamond",serif;margin-bottom:8px}
-  .svc p{color:var(--muted);font-size:14px}
-  .svc .price{margin-top:16px;font-size:13px;color:var(--ink)}
-  .steps{margin-top:26px;color:var(--muted);font-size:14px}
-  .contact{border-top:1px solid var(--line);text-align:center;padding:80px 0}
-  .contact .links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:26px}
-  footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:13px;text-align:center}
-  .lb{position:fixed;inset:0;background:rgba(8,7,6,.96);z-index:50;display:none;grid-template-columns:1fr 360px}
-  .lb.open{display:grid}
-  .lb .stage{display:flex;align-items:center;justify-content:center;padding:28px;min-height:0}
-  .lb .stage img{max-width:100%;max-height:calc(100vh - 56px);object-fit:contain}
-  .lb aside{background:var(--panel);padding:44px 32px;overflow:auto;border-left:1px solid var(--line)}
-  .lb aside h3{font:500 34px/1.1 "Cormorant Garamond",serif;margin-bottom:14px}
-  .lb aside .meta{font-size:13px;color:var(--muted);margin-bottom:20px;line-height:1.8}
-  .lb aside .meta b{color:var(--ink);font-weight:500}
-  .lb aside p{color:#cfc7bb;font-size:15px}
-  .lb .x,.lb .nav{position:absolute;background:none;border:0;color:var(--ink);cursor:pointer;font:300 34px/1 Inter,sans-serif;padding:10px 16px}
-  .lb .x{top:10px;right:370px}
-  .lb .prev{left:6px;top:50%}.lb .next{right:370px;top:50%}
-  @media (max-width:900px){
-    .hero,.about{grid-template-columns:1fr;gap:36px}
-    nav a{margin-left:16px}
-    .lb{grid-template-columns:1fr;grid-template-rows:1fr auto}
-    .lb aside{max-height:38vh;border-left:0;border-top:1px solid var(--line);padding:22px}
-    .lb .x,.lb .next{right:6px}
-    .about ul{columns:1}
-  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;overflow:hidden;background:#0d0c0b;color:#efe9df;font:400 14px/1.5 Inter,system-ui,sans-serif}
+  canvas{display:block;touch-action:none}
+  #loader{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0d0c0b;z-index:30;transition:opacity .8s}
+  #loader h1{font:500 clamp(36px,6vw,64px)/1 "Cormorant Garamond",serif;letter-spacing:.02em}
+  #loader p{color:#9a9187;margin-top:14px;letter-spacing:.2em;font-size:11px;text-transform:uppercase}
+  #bar{width:220px;height:1px;background:#2b2723;margin-top:28px}
+  #bar i{display:block;height:100%;width:0;background:#efe9df;transition:width .2s}
+  #enter{margin-top:30px;padding:12px 28px;border:1px solid #efe9df;background:none;color:#efe9df;font:500 13px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .5s}
+  #enter.ready{opacity:1;pointer-events:auto}
+  #enter:hover{background:#efe9df;color:#0d0c0b}
+  .hud{position:fixed;z-index:10;pointer-events:none}
+  #brand{top:18px;left:22px;font:600 20px/1 "Cormorant Garamond",serif;letter-spacing:.03em;color:#3b1420;text-shadow:none}
+  #links{top:16px;right:18px;pointer-events:auto;display:flex;gap:8px}
+  #links a,#links button{color:#fff3dc;text-decoration:none;font:600 12px Inter,sans-serif;padding:8px 14px;border:2px solid #3b1420;border-radius:999px;background:#7d2238;backdrop-filter:blur(6px);cursor:pointer;letter-spacing:.04em}
+  #links a:hover,#links button:hover{background:#c2203a}
+  #links #tour{background:#f0b53c;color:#3b1420}
+  #hint{bottom:20px;left:50%;transform:translateX(-50%);color:#3b1420;background:rgba(255,246,226,.85);padding:6px 14px;border-radius:999px;font-size:12px;letter-spacing:.06em;text-align:center;transition:opacity 1s;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+  #cap{bottom:26px;left:50%;transform:translateX(-50%);width:min(560px,86vw);text-align:center;opacity:0;transition:opacity .6s;background:#fff6e2;color:#3b1420;padding:14px 20px;border:3px solid #3b1420;border-radius:14px;box-shadow:5px 5px 0 #3b1420}
+  #cap.on{opacity:1}#cap b{display:block;font:600 24px/1.2 "Cormorant Garamond",serif;margin-bottom:4px}#cap span{color:#5a4038;font-size:13px}
+  #touch{position:fixed;bottom:22px;left:22px;z-index:10;display:none;gap:10px}
+  #touch button{width:58px;height:58px;border-radius:50%;border:1px solid rgba(239,233,223,.4);background:rgba(13,12,11,.5);color:#efe9df;font-size:22px}
+  @media (pointer:coarse){#touch{display:flex}}
+  @media (max-width:640px){#links a{display:none}}
 </style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <a class="mark" href="#">Shikhar Bhandari</a>
-  <nav><a href="#work">Work</a><a href="#about">About</a><a href="#services">Commissions</a><a href="#contact">Contact</a></nav>
-</div></header>
-
-<main>
-<div class="wrap hero">
-  <div>
-    <div class="status"><i></i>Open for commissions from 1 January 2027</div>
-    <h1>Charcoal, ink<br>&amp; <em>nightmares</em>,<br>drawn by hand.</h1>
-    <p>I'm Shikhar Bhandari, a traditional illustrator from India. Every piece here is made on paper with charcoal, graphite, pen and ink, or coloured pencil. No AI, no digital painting. I draw horror, realistic portraits, manga and anime characters, and Indian mythology.</p>
-    <div class="cta"><a class="btn fill" href="#work">View the work</a><a class="btn" href="#services">Commission a piece</a></div>
-  </div>
-  <div class="hero-art" id="heroArt"></div>
+<div id="loader">
+  <h1>Shikhar Bhandari</h1>
+  <p>A museum of hand-drawn art</p>
+  <div id="bar"><i></i></div>
+  <button id="enter">Enter the museum</button>
 </div>
-
-<section id="work"><div class="wrap">
-  <h2>Selected work</h2>
-  <p class="sub">Click any piece to see it larger, with its medium and story.</p>
-  <div class="filters" id="filters"></div>
-  <div class="grid" id="grid"></div>
-</div></section>
-
-<section id="about"><div class="wrap about">
-  <div>
-    <h2>About</h2>
-    <p>I've been drawing for years with the simplest tools: a pencil, a fineliner, a stick of charcoal and a sheet of paper. My work leans dark. I love the texture of charcoal for horror and portraits, and the precision of pen and ink for dense, detailed linework inspired by manga artists like Junji Ito and Kentaro Miura.</p>
-    <p>Alongside the dark work I draw devotional art of Ganesha and Hanuman, surreal concept pieces, and small hand-painted clay figures.</p>
-  </div>
-  <div>
-    <h2>Tools &amp; skills</h2>
-    <ul>
-      <li>Charcoal</li><li>Graphite pencil</li><li>Pen &amp; ink, fineliner</li><li>Brush pen &amp; marker</li>
-      <li>Coloured pencil</li><li>Stippling</li><li>Acrylic &amp; poster colour</li><li>Air-dry clay</li>
-      <li>Realistic portraiture</li><li>Anatomy &amp; expression</li><li>Character design</li><li>Horror illustration</li>
-    </ul>
-  </div>
-</div></section>
-
-<section id="services" class="services"><div class="wrap">
-  <h2>Commissions</h2>
-  <p class="sub">Starting prices. Final price depends on size, detail and deadline.</p>
-  <div class="svc">
-    <div><h3>Portrait from your photo</h3><p>Realistic charcoal or graphite portrait of a person, pet or character.</p><div class="price">from $40 · ₹3,400</div></div>
-    <div><h3>Horror illustration</h3><p>Original dark artwork in charcoal or ink: creatures, ghosts, book or album art.</p><div class="price">from $50 · ₹4,200</div></div>
-    <div><h3>Anime &amp; manga in ink</h3><p>Your favourite character, or your own, in detailed manga-style ink.</p><div class="price">from $30 · ₹2,500</div></div>
-    <div><h3>Tattoo design</h3><p>A hand-drawn, tattoo-ready design with clean linework.</p><div class="price">from $35 · ₹3,000</div></div>
-    <div><h3>Devotional art</h3><p>Ganesha, Hanuman, Shiva and more, in pencil, ink or colour.</p><div class="price">from $45 · ₹3,800</div></div>
-  </div>
-  <p class="steps">How it works: message me your idea, size and deadline → I send a quote → you approve a sketch → you get a high-resolution scan. The original drawing can be shipped at extra cost.</p>
-</div></section>
-
-<section id="contact" class="contact"><div class="wrap">
-  <h2>Let's make something dark and beautiful</h2>
-  <p class="sub">Message me on any of these and I'll reply with a quote.</p>
-  <div class="links">
-    <a class="btn fill" href="https://www.behance.net/shikharbhandari1" target="_blank" rel="noopener">Behance</a>
-    <a class="btn" href="https://www.artstation.com/shikhar2412" target="_blank" rel="noopener">ArtStation</a>
-    <a class="btn" href="https://www.deviantart.com/shikharb" target="_blank" rel="noopener">DeviantArt</a>
-  </div>
-</div></section>
-</main>
-
-<footer>© <span id="yr"></span> Shikhar Bhandari · All artwork hand-drawn · Fan art characters belong to their creators</footer>
-
-<div class="lb" id="lb" role="dialog" aria-modal="true">
-  <div class="stage"><img id="lbImg" alt=""></div>
-  <aside><h3 id="lbTitle"></h3><div class="meta" id="lbMeta"></div><p id="lbDesc"></p></aside>
-  <button class="x" id="lbX" aria-label="Close">×</button>
-  <button class="nav prev" id="lbPrev" aria-label="Previous">‹</button>
-  <button class="nav next" id="lbNext" aria-label="Next">›</button>
+<div class="hud" id="brand">Shikhar Bhandari</div>
+<div class="hud" id="links">
+  <button id="tour">Guided tour</button>
+  <a href="https://www.behance.net/shikharbhandari1" target="_blank" rel="noopener">Behance</a>
+  <a href="https://www.artstation.com/shikhar2412" target="_blank" rel="noopener">ArtStation</a>
+  <a href="https://www.deviantart.com/shikharb" target="_blank" rel="noopener">DeviantArt</a>
 </div>
+<div class="hud" id="hint">Drag to look around · Click the floor to walk there · Click a painting to step closer · or use W A S D</div>
+<div class="hud" id="cap"><b></b><span></span></div>
+<div id="touch"><button id="fwd" aria-label="Walk forward">▲</button><button id="back" aria-label="Walk back">▼</button></div>
 
-<script>
-const ART=[
-["dragon","Coiled Dragon","Pen and ink on paper","myth","A serpentine dragon wound through swirling cloud and wave patterns. Built up entirely from fine ink lines and scale-by-scale hatching, it's one of my most detailed pieces."],
-["hollow-skull","The Hollow","Charcoal on paper","horror","A skull-like face dissolving into smoke and shadow. Soft charcoal blending gives the empty eyes and gaping mouth their depth."],
-["guts","The Black Swordsman","Ink and red acrylic on paper","manga","Fan art of Guts in the Berserker Armor from Kentaro Miura's Berserk. Dense ink hatching against a flat blood-red ground."],
-["pi-eye","Infinite Sight","Graphite on paper","concept","A realistic eye with π in the iris, set on a page of hand-written digits of pi. A meditation on infinity and the way we see."],
-["jack-sparrow","Captain Jack Sparrow","Charcoal on paper","portrait","Fan portrait of Captain Jack Sparrow. Charcoal for the deep kohl-lined eyes, with fine pencil for dreadlocks, beads and trinkets."],
-["ganesha","Ganesha","Coloured pencil and ink on paper","myth","Lord Ganesha in blue, gold and pink, surrounded by ornamental swirls. My most colourful piece, layered slowly in coloured pencil."],
-["grinning-witch","The Grin","Charcoal on paper","horror","A hooded old woman with an unsettling, too-wide smile. Pushed darks and sharp highlights make the face loom out of the page."],
-["luffy","Gear Five","Pen and ink on paper","manga","Fan art of Luffy's Gear 5 form from One Piece, drawn in a bold manga ink style with cloud-like hair and screen-tone hatching."],
-["hanuman","Ram Bhakt Hanuman","Graphite on paper","myth","Hanuman seated in meditation, wrapped in a halo of the word राम written again and again by hand."],
-["joker","Why So Serious","Charcoal on paper","portrait","Fan portrait of the Joker. Loose, smudged charcoal echoes the cracked, smeared make-up."],
-["uzumaki","Spiral Fixation","Pen and ink on paper","manga","A tribute to Junji Ito's Uzumaki. Precise ink lines carry the body-horror twist of a face splitting into new eyes."],
-["veiled-woman","The Veiled One","Pen and ink on paper","horror","A hooded woman with a third eye on her brow, tattooed hands and clawed fingers reaching from the dark. Heavy ink fills and fine ornament."],
-["walter-white","Heisenberg","Charcoal on paper","portrait","Fan portrait of Walter White from Breaking Bad. Low-key lighting picked out in charcoal and a kneaded eraser."],
-["scream","The Scream","Charcoal on paper","horror","A long-haired spectre mid-shriek. Loose charcoal strokes and smudges give it a raw, half-seen quality."],
-["dandadan","Dandadan","Pen and ink on paper","manga","Fan art from Dandadan, with the title lettered across the top in rough brush strokes and a frenzy of speed lines."],
-["hand-face","Hand of Fate","Charcoal and graphite on paper","concept","A face trapped inside an open hand. A surreal piece about identity and being held by something bigger than you."],
-["fallen-angel","Fallen","Ink and red acrylic on paper","horror","A winged figure plunging through a field of red, feathers drawn one by one in ink."],
-["demon","The Horned One","Charcoal on paper","horror","A horned demon twisting through black smoke, drawn with expressive charcoal and white highlights scratched back in."],
-["bearded-man","Stare","Charcoal on paper","portrait","A realistic portrait study focused on the intensity of the eyes, with hair and beard built up in layered charcoal."],
-["spiral-girl","Spiral Eye","Pen and ink on paper","manga","Another Junji Ito tribute: a girl whose eye has become a whirlpool spiral, with dense crosshatching behind her."],
-["crystal-ball","Change Your Perspective","Charcoal on paper","concept","A hand holds a crystal ball that flips the misty forest behind it upside down. Every reflection inside the glass is drawn by hand."],
-["toji","Toji","Pen and ink on paper","manga","Fan art of Toji Fushiguro from Jujutsu Kaisen, all muscle and motion, in heavy ink with a dry-brush feel."],
-["balloon-twins","Two","Charcoal on paper","horror","Two small ghostly figures holding a black balloon, half lost in a charcoal fog."],
-["anime-girl","After the Fight","Pen, ink and graphite on paper","manga","An anime-style girl with tears and ink splatter across her face, mixing clean manga linework with soft pencil shading."],
-["stipple-woman","Neon Noir","Ink stippling and marker on black paper","color","A pin-up figure built entirely from thousands of ink dots, outlined in yellow and red."],
-["monkey-warrior","Monkey King","Pen and ink on paper","myth","A fierce monkey warrior with a wild mane and ornate armour, drawn in white-on-black style with dense ink hatching."],
-["library","She Was Right","Pen and ink on paper","horror","A comic-style horror panel set in a library. The text bubbles tell a story the picture quietly contradicts."],
-["melting-face","Melt","Pen and ink on paper","horror","A screaming face melting apart, with eyeballs and flesh sliding loose. Body horror in bold black and white."],
-["top-hat","Smoke & Grin","Pen and ink on paper","horror","A grinning figure in a top hat with a cigarette and a ghostly smoke wisp. Patterned clothing done in fine ink line."],
-["haloed","Chained Saint","White ink on black paper","horror","A haloed girl in chains surrounded by reaching pale hands. Inverted white-on-black linework."],
-["eclipse","Eclipse","Charcoal on paper","concept","A black sun with its corona over a cratered moon. Pure charcoal with highlights lifted out."],
-["crawling","She Crawls","Charcoal on paper","horror","A long-haired figure crawling out of the dark, inspired by J-horror films."],
-["hooded-smile","Smile","Charcoal on paper","horror","A hooded girl whose sweet face turns wrong around the mouth."],
-["spooky-skeleton","Spooky Scary Skeleton","Graphite and charcoal on paper","horror","A smooth, alien-like skull rendered with soft graphite gradients."],
-["venom","Symbiote","Charcoal and white pencil on paper","portrait","Fan art of Eddie Brock half-consumed by Venom, splitting realistic portraiture and glossy monster texture down the middle."],
-["ben-stiller","Portrait Study","Graphite on paper","portrait","A realistic graphite portrait study focused on likeness, soft skin tones and lighting."],
-["bindi","Mischief","Graphite and red pencil on paper","portrait","A playful woman with a bindi, nose ring and wide, sideways glance. Graphite with a single touch of red."],
-["red-dress","Red","Graphite and red coloured pencil on paper","color","A figure taking a mirror selfie, in graphite with the dress picked out in saturated red."],
-["bairan","बैरण (Bairan)","Pen and ink on paper","concept","Two halves of two faces split by a black column, titled in Devanagari. A study in contrast and duality."],
-["jester","The Jester","Ink and red marker on paper","color","A melancholy jester with a red-and-black cap, framed by a bold red outline like a sticker."],
-["jester-sheet","Jester Sketchbook","Ink, marker and coloured pencil on black paper","color","A sheet of jester characters, including a full-length figure study of a shirtless jester with red cap and trousers."],
-["scarecrow","Scarecrow","Pen and ink on paper","horror","A lonely scarecrow in a grass field under falling rain, drawn in fine ink with vertical hatching for the rain."],
-["ghost-skull","Burning Skull","Pen on sketchbook paper","horror","A loose sketchbook study of a flaming skull, full of searching lines. Dated 2023."],
-["her-back","Her Back","Charcoal on paper","figure","A figure study of a woman's bare back in soft charcoal light and shadow."],
-["arch","Arch","Charcoal on paper","figure","A woman arching backwards, head thrown back. A study of form, fabric and tension."],
-["reading","Reading","Graphite on paper","figure","A woman curled up reading in soft afternoon light, rendered in gentle graphite tones."],
-["draped","Draped","Charcoal on paper","figure","A figure study in draped fabric, focusing on folds and the way cloth catches light."],
-["penguin","Painter Penguin","Hand-painted air-dry clay","sculpture","A tiny clay penguin artist with a yellow beret, brush and palette. Sculpted and painted by hand."],
-["panda","Panda","Hand-painted air-dry clay","sculpture","A small clay panda with pink cheeks and paws, sculpted and painted by hand."],
-["spider-keychain","Spider Keychain","Hand-painted air-dry clay","sculpture","A miniature Spider-Man head made into a keychain."]
-];
-const CATS={all:"All",horror:"Horror",manga:"Manga & Anime",portrait:"Portraits",myth:"Mythology",concept:"Concept",figure:"Figure",color:"Colour",sculpture:"Clay"};
-const grid=document.getElementById('grid'),filters=document.getElementById('filters');
-let view=ART.slice(),idx=0;
-function render(cat){
-  view=cat==='all'?ART.slice():ART.filter(a=>a[3]===cat);
-  grid.innerHTML=view.map((a,i)=>`<figure class="card" data-i="${i}"><img loading="lazy" src="images/thumb/${a[0]}.jpg" alt="${a[1]} — ${a[2]}"><figcaption class="cap"><b>${a[1]}</b><span>${a[2]}</span></figcaption></figure>`).join('');
-}
-Object.entries(CATS).forEach(([k,v])=>{const b=document.createElement('button');b.textContent=v;b.dataset.c=k;if(k==='all')b.className='on';filters.appendChild(b)});
-filters.onclick=e=>{const b=e.target.closest('button');if(!b)return;[...filters.children].forEach(x=>x.classList.toggle('on',x===b));render(b.dataset.c)};
-render('all');
-const lb=document.getElementById('lb');
-function show(i){idx=(i+view.length)%view.length;const a=view[idx];
-  document.getElementById('lbImg').src=`images/full/${a[0]}.jpg`;document.getElementById('lbImg').alt=a[1];
-  document.getElementById('lbTitle').textContent=a[1];
-  document.getElementById('lbMeta').innerHTML=`<b>Medium</b><br>${a[2]}<br><b>Series</b><br>${CATS[a[3]]}`;
-  document.getElementById('lbDesc').textContent=a[4];lb.classList.add('open');document.body.style.overflow='hidden'}
-function close(){lb.classList.remove('open');document.body.style.overflow=''}
-grid.onclick=e=>{const c=e.target.closest('.card');if(c)show(+c.dataset.i)};
-document.getElementById('lbX').onclick=close;
-document.getElementById('lbPrev').onclick=()=>show(idx-1);
-document.getElementById('lbNext').onclick=()=>show(idx+1);
-lb.onclick=e=>{if(e.target===lb||e.target.classList.contains('stage'))close()};
-addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1)});
-const heroArt=document.getElementById('heroArt');
-['dragon','pi-eye','guts'].forEach(s=>{const i=document.createElement('img');i.src=`images/thumb/${s}.jpg`;i.alt=ART.find(a=>a[0]===s)[1];i.onclick=()=>{view=ART.slice();show(ART.findIndex(a=>a[0]===s))};heroArt.appendChild(i)});
-document.getElementById('yr').textContent=new Date().getFullYear();
+<script type="module">
+import * as THREE from 'three';
+import {OutlineEffect} from 'three/addons/effects/OutlineEffect.js';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+await Promise.all([document.fonts.load('500 40px "Cormorant Garamond"'),document.fonts.load('italic 500 20px "Cormorant Garamond"'),document.fonts.load('400 12px Inter'),document.fonts.load('500 12px Inter')]).catch(()=>{});
+
+const ART=['dragon','hollow-skull','guts','pi-eye','jack-sparrow','ganesha','grinning-witch','luffy','hanuman','joker',
+'uzumaki','veiled-woman','walter-white','scream','dandadan','hand-face','fallen-angel','demon','bearded-man','spiral-girl',
+'crystal-ball','toji','balloon-twins','anime-girl','stipple-woman','monkey-warrior','library','melting-face','top-hat','haloed',
+'eclipse','crawling','hooded-smile','spooky-skeleton','venom','ben-stiller','bindi','red-dress','bairan','jester',
+'jester-sheet','scarecrow','ghost-skull','her-back','arch','reading','draped','penguin','panda','spider-keychain'];
+const INFO={
+'dragon':['Coiled Dragon','A dragon winding through clouds and waves, drawn scale by scale. One of my most detailed pieces.'],
+'hollow-skull':['The Hollow','A face melting into smoke, with empty eyes and an open, silent scream.'],
+'guts':['The Black Swordsman','Guts in the Berserker Armor from Berserk, set against a sea of blood red.'],
+'pi-eye':['Infinite Sight','An eye with π in its iris, resting on a page of the digits of pi. A drawing about infinity.'],
+'jack-sparrow':['Captain Jack Sparrow','The pirate captain, with every dreadlock, bead and trinket drawn by hand.'],
+'ganesha':['Ganesha','Lord Ganesha in blue, gold and pink, wrapped in ornamental swirls.'],
+'grinning-witch':['The Grin','A hooded old woman whose smile is just a little too wide.'],
+'luffy':['Gear Five','Luffy laughing in his Gear 5 form from One Piece.'],
+'hanuman':['Ram Bhakt Hanuman','Hanuman in meditation, surrounded by the name राम written again and again.'],
+'joker':['Why So Serious','The Joker, with cracked, smeared make-up and a cold stare.'],
+'uzumaki':['Spiral Fixation','A tribute to Junji Ito: a face splitting open into new eyes.'],
+'veiled-woman':['The Veiled One','A hooded woman with a third eye and tattooed, clawed hands reaching out of the dark.'],
+'walter-white':['Heisenberg','Walter White from Breaking Bad, half lost in shadow.'],
+'scream':['The Scream','A long-haired spirit caught mid-shriek.'],
+'dandadan':['Dandadan','A frenzied scene from Dandadan, all speed lines and chaos.'],
+'hand-face':['Hand of Fate','A face trapped inside an open hand. A piece about identity.'],
+'fallen-angel':['Fallen','A winged figure plunging through a field of red.'],
+'demon':['The Horned One','A horned demon twisting out of black smoke.'],
+'bearded-man':['Stare','A portrait study about the intensity of a single look.'],
+'spiral-girl':['Spiral Eye','A girl whose eye has turned into a whirlpool. Another Junji Ito tribute.'],
+'crystal-ball':['Change Your Perspective','A crystal ball that turns the misty forest behind it upside down.'],
+'toji':['Toji','Toji Fushiguro from Jujutsu Kaisen, all muscle and motion.'],
+'balloon-twins':['Two','Two small ghostly children holding a black balloon in the fog.'],
+'anime-girl':['After the Fight','A girl with tears and ink splatter across her face.'],
+'stipple-woman':['Neon Noir','A pin-up figure built from thousands of tiny dots.'],
+'monkey-warrior':['Monkey King','A fierce monkey warrior with a wild mane and ornate armour.'],
+'library':['She Was Right','A horror panel set in a library, where the words and the picture disagree.'],
+'melting-face':['Melt','A screaming face coming apart, eyes and all.'],
+'top-hat':['Smoke & Grin','A grinning figure in a top hat, with a ghost curling out of the smoke.'],
+'haloed':['Chained Saint','A haloed girl in chains, surrounded by reaching pale hands.'],
+'eclipse':['Eclipse','A black sun burning over a cratered moon.'],
+'crawling':['She Crawls','Something long-haired crawling out of the dark.'],
+'hooded-smile':['Smile','A sweet face that turns wrong around the mouth.'],
+'spooky-skeleton':['Spooky Scary Skeleton','A smooth, alien-like skull glowing out of the paper.'],
+'venom':['Symbiote','Eddie Brock half consumed by Venom: man on one side, monster on the other.'],
+'ben-stiller':['Portrait Study','A quiet portrait study of likeness and light.'],
+'bindi':['Mischief','A playful woman with a bindi and a sideways glance.'],
+'red-dress':['Red','A mirror selfie, with only the dress in colour.'],
+'bairan':['बैरण','Two halves of two faces, split by a black line. A study in duality.'],
+'jester':['The Jester','A melancholy jester with a red-and-black cap.'],
+'jester-sheet':['The Jester\'s Court','A sheet of jesters, from a tiny face to a full-length figure.'],
+'scarecrow':['Scarecrow','A lonely scarecrow standing in the rain.'],
+'ghost-skull':['Burning Skull','A loose sketchbook study of a flaming skull, from 2023.'],
+'her-back':['Her Back','A figure study of a back in soft light and shadow.'],
+'arch':['Arch','A woman arching backwards, head thrown back.'],
+'reading':['Reading','A woman curled up with a book in gentle afternoon light.'],
+'draped':['Draped','A figure wrapped in cloth, all folds and light.'],
+'penguin':['Painter Penguin','A tiny penguin artist with a beret, brush and palette, sculpted and painted by hand.'],
+'panda':['Panda','A small hand-sculpted panda with pink cheeks.'],
+'spider-keychain':['Spider Keychain','A miniature Spider-Man head, made into a keychain.']};
+
+const W=6, H=5.6, GAP=5.2, START=-2, EYE=1.65, ART_Y=2.35, ROPE=W-1.3;
+const PER_SIDE=Math.ceil(ART.length/2), HALL_END=START-PER_SIDE*GAP-4, HALL_START=12;
+
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+renderer.setSize(innerWidth,innerHeight);
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+const effect=new OutlineEffect(renderer,{defaultThickness:.0035,defaultColor:[.12,.07,.06]});
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0xf4e2bf); scene.fog=new THREE.Fog(0xf4e2bf,30,85);
+const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,0.05,200);
+camera.position.set(0,EYE,10.5);
+const manager=new THREE.LoadingManager(); const loader=new THREE.TextureLoader(manager);
+const maxAniso=renderer.capabilities.getMaxAnisotropy();
+
+// ---------- cartoon materials ----------
+const grad=new THREE.DataTexture(new Uint8Array([90,90,90,255,170,170,170,255,255,255,255,255]),3,1,THREE.RGBAFormat);
+grad.minFilter=grad.magFilter=THREE.NearestFilter;grad.needsUpdate=true;
+const toon=(color,map)=>new THREE.MeshToonMaterial({color,map:map||null,gradientMap:grad});
+const noLine=m=>{m.userData.outlineParameters={visible:false};return m};
+function canvasTex(w,h,draw,repeat){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=maxAniso;
+  if(repeat){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(...repeat)}return t}
+const hallLen=HALL_START-HALL_END, hallMid=(HALL_START+HALL_END)/2;
+const floorTex=canvasTex(256,256,(g,w,h)=>{g.fillStyle='#f3e3c3';g.fillRect(0,0,w,h);g.fillStyle='#b8473a';g.fillRect(0,0,w/2,h/2);g.fillRect(w/2,h/2,w/2,h/2);
+  g.strokeStyle='rgba(60,25,20,.35)';g.lineWidth=3;g.strokeRect(0,0,w,h);g.beginPath();g.moveTo(w/2,0);g.lineTo(w/2,h);g.moveTo(0,h/2);g.lineTo(w,h/2);g.stroke()},[W,hallLen/2]);
+const paperTex=canvasTex(256,256,(g,w,h)=>{g.fillStyle='#2f7d78';g.fillRect(0,0,w,h);
+  g.fillStyle='#3a8f89';for(let x=0;x<w;x+=64)g.fillRect(x,0,28,h);
+  g.fillStyle='#f2c85b';for(let y=32;y<h;y+=64)for(let x=46;x<w;x+=64){g.beginPath();g.moveTo(x,y-9);g.lineTo(x+7,y);g.lineTo(x,y+9);g.lineTo(x-7,y);g.closePath();g.fill()}},[hallLen/1.2,(H-1.5)/1.2]);
+const wainTex=canvasTex(512,256,(g,w,h)=>{g.fillStyle='#7d2238';g.fillRect(0,0,w,h);g.strokeStyle='#5a1627';g.lineWidth=14;g.strokeRect(36,36,w-72,h-72);
+  g.strokeStyle='#a3395a';g.lineWidth=4;g.strokeRect(50,50,w-100,h-100)},[hallLen/2.4,1]);
+const poolTex=canvasTex(256,256,(g,w,h)=>{const r=g.createRadialGradient(w/2,h*.4,4,w/2,h*.5,w*.55);
+  r.addColorStop(0,'rgba(255,240,200,.8)');r.addColorStop(.5,'rgba(255,230,170,.25)');r.addColorStop(1,'rgba(255,220,160,0)');g.fillStyle=r;g.fillRect(0,0,w,h)});
+
+// ---------- the hall ----------
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(W*2,hallLen),toon(0xffffff,floorTex));
+floor.rotation.x=-Math.PI/2;floor.position.z=hallMid;scene.add(floor);
+const gold=toon(0xf0b53c),goldDark=toon(0xc4862a),cream=toon(0xfbf0d8),burg=toon(0x7d2238);
+for(const s of[-1,1]){const rot=-s*Math.PI/2;
+  const up=new THREE.Mesh(new THREE.PlaneGeometry(hallLen,H-1.25),toon(0xffffff,paperTex));up.position.set(s*W,1.25+(H-1.25)/2,hallMid);up.rotation.y=rot;scene.add(up);
+  const low=new THREE.Mesh(new THREE.PlaneGeometry(hallLen,1.25),toon(0xffffff,wainTex));low.position.set(s*W,.625,hallMid);low.rotation.y=rot;scene.add(low);
+  const rail=new THREE.Mesh(new THREE.BoxGeometry(.12,.1,hallLen),gold);rail.position.set(s*(W-.06),1.25,hallMid);scene.add(rail);
+  const base=new THREE.Mesh(new THREE.BoxGeometry(.14,.22,hallLen),toon(0x4a1220));base.position.set(s*(W-.07),.11,hallMid);scene.add(base);
+  const crown=new THREE.Mesh(new THREE.BoxGeometry(.3,.28,hallLen),gold);crown.position.set(s*(W-.15),H-.14,hallMid);scene.add(crown);
+  // columns between paintings
+  for(let i=0;i<=PER_SIDE;i++){const z=START+GAP/2-i*GAP-(s===1?GAP/2:0);if(z<HALL_END+.5)continue;
+    const c=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,H-.9,20),cream);c.position.set(s*(W-.16),.45+(H-.9)/2,z);scene.add(c);
+    const cb=new THREE.Mesh(new THREE.BoxGeometry(.62,.45,.62),gold);cb.position.set(s*(W-.16),.225,z);scene.add(cb);
+    const ct=new THREE.Mesh(new THREE.BoxGeometry(.66,.4,.66),gold);ct.position.set(s*(W-.16),H-.5,z);scene.add(ct)}
+  // velvet rope with brass posts
+  const posts=[];for(let z=HALL_START-6;z>HALL_END+1;z-=GAP/2)posts.push(z);
+  posts.forEach((z,i)=>{const p=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,.95,12),gold);p.position.set(s*ROPE,.475,z);scene.add(p);
+    const k=new THREE.Mesh(new THREE.SphereGeometry(.09,14,10),gold);k.position.set(s*ROPE,.98,z);scene.add(k);
+    const f=new THREE.Mesh(new THREE.CylinderGeometry(.18,.2,.05,18),gold);f.position.set(s*ROPE,.025,z);scene.add(f);
+    if(i<posts.length-1){const z2=posts[i+1];const curve=new THREE.QuadraticBezierCurve3(new THREE.Vector3(s*ROPE,.9,z),new THREE.Vector3(s*ROPE,.55,(z+z2)/2),new THREE.Vector3(s*ROPE,.9,z2));
+      scene.add(new THREE.Mesh(new THREE.TubeGeometry(curve,16,.035,8),toon(0xc2203a)))}})}
+const ceil=new THREE.Mesh(new THREE.PlaneGeometry(W*2,hallLen),cream);ceil.rotation.x=Math.PI/2;ceil.position.set(0,H,hallMid);scene.add(ceil);
+for(let z=HALL_START-2;z>HALL_END;z-=GAP){const b=new THREE.Mesh(new THREE.BoxGeometry(W*2,.35,.4),toon(0x2a6c68));b.position.set(0,H-.17,z);scene.add(b)}
+// pendant lamps
+for(let z=HALL_START-5;z>HALL_END+2;z-=GAP*1.5){
+  const cord=new THREE.Mesh(new THREE.CylinderGeometry(.015,.015,1.1,6),toon(0x2b1a14));cord.position.set(0,H-.55,z);scene.add(cord);
+  const shade=new THREE.Mesh(new THREE.ConeGeometry(.45,.45,24,1,true),gold);shade.material.side=THREE.DoubleSide;shade.position.set(0,H-1.3,z);scene.add(shade);
+  const bulb=new THREE.Mesh(new THREE.SphereGeometry(.16,16,12),noLine(new THREE.MeshBasicMaterial({color:0xfff3c4})));bulb.position.set(0,H-1.5,z);scene.add(bulb)}
+for(const z of[HALL_START,HALL_END]){const m=new THREE.Mesh(new THREE.PlaneGeometry(W*2,H),toon(0xffffff,paperTex.clone()));m.material.map.repeat.set(W*2/1.2,H/1.2);m.material.map.needsUpdate=true;
+  m.position.set(0,H/2,z);if(z===HALL_START)m.rotation.y=Math.PI;scene.add(m)}
+scene.add(new THREE.HemisphereLight(0xfff6e6,0x9c6b4c,1.9));
+const sun=new THREE.DirectionalLight(0xffffff,1.3);sun.position.set(2,8,4);scene.add(sun);
+
+// merge static decoration into one mesh per material (far fewer draw calls)
+function mergeStatic(){const byMat=new Map();const kill=[];
+  scene.children.forEach(o=>{if(!o.isMesh||o===floor)return;o.updateMatrixWorld();const g=o.geometry.clone().applyMatrix4(o.matrixWorld);
+    const keep=['position','normal','uv'];for(const k of Object.keys(g.attributes))if(!keep.includes(k))g.deleteAttribute(k);
+    const gi=g.index?g.toNonIndexed():g;(byMat.get(o.material)||byMat.set(o.material,[]).get(o.material)).push(gi);kill.push(o)});
+  kill.forEach(o=>scene.remove(o));
+  byMat.forEach((geos,mat)=>{const m=new THREE.Mesh(mergeGeometries(geos),mat);scene.add(m)})}
+mergeStatic();
+// ---------- artworks ----------
+const matMat=toon(0xfffaf0);
+const pieces=[];
+function plaqueTex(title,desc){const c=document.createElement('canvas');c.width=640;c.height=400;const g=c.getContext('2d');
+  g.fillStyle='#fff6e2';g.fillRect(0,0,640,400);g.strokeStyle='#c4862a';g.lineWidth=14;g.strokeRect(7,7,626,386);
+  let y=80,line='';const wrap=(text,font,lh,max)=>{g.font=font;line='';for(const w of text.split(' ')){const t=line?line+' '+w:w;if(g.measureText(t).width>max){g.fillText(line,40,y);y+=lh;line=w}else line=t}g.fillText(line,40,y);y+=lh};
+  g.fillStyle='#3b1420';wrap(title,'700 48px "Cormorant Garamond", serif',50,560);g.fillStyle='#c2203a';g.fillRect(40,y-24,50,4);y+=22;
+  g.fillStyle='#4a3a33';wrap(desc,'500 25px Inter, sans-serif',36,560);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=maxAniso;return t}
+function hang(src,{x,z,side,maxW=2.2,maxH=2.45,y=ART_Y,full=null,info=null}){
+  const group=new THREE.Group();group.position.set(x,y,z);group.rotation.y=side;scene.add(group);
+  const artMat=new THREE.MeshBasicMaterial({color:0x222222,toneMapped:false});
+  const art=new THREE.Mesh(new THREE.PlaneGeometry(1,1),artMat);art.position.z=.09;
+  const mat=new THREE.Mesh(new THREE.PlaneGeometry(1,1),noLine(matMat));mat.position.z=.085;
+  const frame=new THREE.Mesh(new THREE.BoxGeometry(1,1,.14),gold);frame.position.z=.0;
+  const inner=new THREE.Mesh(new THREE.BoxGeometry(1,1,.16),goldDark);inner.position.z=0;
+  const pool=new THREE.Mesh(new THREE.PlaneGeometry(1,1),noLine(new THREE.MeshBasicMaterial({map:poolTex,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:.4})));pool.position.z=.004;
+  group.add(pool,frame,inner,mat,art);
+  loader.load(src,t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=maxAniso;artMat.map=t;artMat.color.set(0xffffff);artMat.needsUpdate=true;
+    const a=t.image.width/t.image.height;let w=maxW,h=w/a;if(h>maxH){h=maxH;w=h*a}
+    const m=Math.min(w,h)*.09;art.scale.set(w,h,1);mat.scale.set(w+m*2,h+m*2,1);inner.scale.set(w+m*2+.08,h+m*2+.08,1);frame.scale.set(w+m*2+.32,h+m*2+.32,1);
+    pool.scale.set((w+m*2)*2,(h+m*2)*1.8,1);pool.position.y=.2;
+    if(info){const pl=new THREE.Mesh(new THREE.BoxGeometry(.6,.38,.03),[gold,gold,gold,gold,toon(0xffffff,plaqueTex(...info)),gold]);
+      pl.position.set(w/2+m+.62,1.35-y,.02);group.add(pl)}
+    const p={group,art,w:w+m*2+.32,h:h+m*2+.32,full,info,loadedFull:false};pieces.push(p);art.userData.piece=p});
+  return group}
+ART.forEach((slug,i)=>{const side=i%2===0?-1:1;const z=START-Math.floor(i/2)*GAP-(side===1?GAP/2:0);
+  hang(`images/thumb/${slug}.jpg`,{x:side*(W-.08),z,side:side===-1?Math.PI/2:-Math.PI/2,full:`images/full/${slug}.jpg`,info:INFO[slug]})});
+
+// ---------- entrance: the artist ----------
+const intro=new THREE.Group();intro.position.set(0,0,4.2);scene.add(intro);
+const panel=new THREE.Mesh(new THREE.BoxGeometry(5.6,H-.5,.45),burg);panel.position.y=(H-.5)/2;intro.add(panel);
+const trimT=new THREE.Mesh(new THREE.BoxGeometry(5.9,.3,.6),gold);trimT.position.y=H-.5;intro.add(trimT);
+const trimB=new THREE.Mesh(new THREE.BoxGeometry(5.9,.3,.6),gold);trimB.position.y=.15;intro.add(trimB);
+function textPanel(w,h,draw){const tex=canvasTex(Math.round(w*400),Math.round(h*400),draw);
+  return new THREE.Mesh(new THREE.PlaneGeometry(w,h),noLine(new THREE.MeshBasicMaterial({map:tex,transparent:true,toneMapped:false})))}
+const front=new THREE.Group();front.position.z=.23;intro.add(front);
+const photoG=new THREE.Group();front.add(photoG);
+{const pm=new THREE.MeshBasicMaterial({color:0x333333,toneMapped:false});const ph=new THREE.Mesh(new THREE.PlaneGeometry(1,1),pm);ph.position.z=.08;
+ const fr=new THREE.Mesh(new THREE.BoxGeometry(1,1,.12),gold);
+ photoG.add(fr,ph);photoG.position.set(-1.25,2.45,0);
+ loader.load('images/artist.jpg',t=>{t.colorSpace=THREE.SRGBColorSpace;pm.map=t;pm.color.set(0xffffff);pm.needsUpdate=true;
+   const a=t.image.width/t.image.height,h=2.3,w=h*a;ph.scale.set(w,h,1);fr.scale.set(w+.3,h+.3,1)})}
+const about=textPanel(2.5,3.3,(g,w,h)=>{const s=w/2.5/100;
+  g.fillStyle='#fff3dc';g.font=`600 ${44*s}px "Cormorant Garamond", serif`;g.fillText('Shikhar',0,50*s);g.fillText('Bhandari',0,98*s);
+  g.fillStyle='#f0b53c';g.fillRect(0,116*s,40*s,3*s);
+  g.fillStyle='#f0c9a8';g.font=`600 ${8.5*s}px Inter, sans-serif`;g.fillText('ARTIST  ·  INDIA',0,140*s);
+  const para="I'm a self-taught traditional artist who believes a pencil, a pen and a sheet of paper are enough to build whole worlds. Everything in this museum was made by hand: charcoal smudged with my fingers, ink laid down line by line, colour layered slowly. No AI, no digital painting. I'm drawn to the dark and the strange: horror, haunted faces, manga and the gods and myths I grew up with. Walk slowly. Every piece here took hours, some took weeks.";
+  g.fillStyle='#fbe9d6';g.font=`400 ${9.6*s}px Inter, sans-serif`;let y=170*s,line='';
+  for(const word of para.split(' ')){const t=line?line+' '+word:word;if(g.measureText(t).width>w-6*s){g.fillText(line,0,y);y+=15.5*s;line=word}else line=t}
+  g.fillText(line,0,y);
+  g.fillStyle='#f0b53c';g.font=`italic 600 ${11.5*s}px "Cormorant Garamond", serif`;g.fillText('Open for commissions from 1 January 2027',0,y+30*s)});
+about.position.set(1.5,2.4,.01);front.add(about);
+const back=textPanel(4.6,1.4,(g,w,h)=>{const s=w/4.6/100;g.fillStyle='#fff3dc';g.textAlign='center';
+  g.font=`600 ${30*s}px "Cormorant Garamond", serif`;g.fillText('Charcoal, Ink & Nightmares',w/2,42*s);
+  g.fillStyle='#f0b53c';g.font=`600 ${6.5*s}px Inter, sans-serif`;g.fillText('A  PERMANENT  COLLECTION  OF  HAND-DRAWN  WORK',w/2,66*s)});
+back.position.set(0,3.1,-.235);back.rotation.y=Math.PI;intro.add(back);
+// end wall
+const end=textPanel(6,1.6,(g,w,h)=>{const s=w/6/100;g.textAlign='center';g.fillStyle='#fff3dc';
+  g.font=`600 ${20*s}px "Cormorant Garamond", serif`;g.fillText('Thank you for visiting',w/2,32*s);
+  g.fillStyle='#f2c85b';g.font=`600 ${4.6*s}px Inter, sans-serif`;g.fillText('COMMISSIONS  ·  BEHANCE / SHIKHARBHANDARI1  ·  ARTSTATION / SHIKHAR2412',w/2,48*s)});
+end.position.set(0,2.8,HALL_END+.02);scene.add(end);
+// benches
+for(let z=START-GAP*3;z>HALL_END+6;z-=GAP*6){const g=new THREE.Group();g.position.set(0,0,z);scene.add(g);
+  const cush=new THREE.Mesh(new THREE.BoxGeometry(1,.22,2.6),toon(0xc2203a));cush.position.y=.5;g.add(cush);
+  for(const [x,zz] of [[-.38,-1.1],[.38,-1.1],[-.38,1.1],[.38,1.1]]){const l=new THREE.Mesh(new THREE.CylinderGeometry(.06,.05,.4,10),gold);l.position.set(x,.2,zz);g.add(l)}}
+
+// ---------- visitors ----------
+const SKIN=[0xf1c7a1,0xd9a07a,0xb07a55,0x8a5a3c,0xf5d7bd],SHIRT=[0xe85d4a,0x3f88c5,0x6cbf6c,0xf2b134,0x9b5de5,0x2ec4b6,0xff8fab,0x4d4d4d,0xffffff],PANTS=[0x2d3a5a,0x3b2f2f,0x5a5a5a,0x1f4e3d,0x6b4226],HAIR=[0x2b1a12,0x111111,0x6b3e1f,0xd9b36c,0xa33b20];
+const any=a=>a[Math.floor(Math.random()*a.length)],rnd=(a,b)=>a+Math.random()*(b-a);
+function limb(len,r,mat){const pivot=new THREE.Group();const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r*.9,len,10),mat);m.position.y=-len/2;pivot.add(m);return pivot}
+function makePerson(){const g=new THREE.Group(),s=rnd(.82,1.04),skin=toon(any(SKIN)),shirt=toon(any(SHIRT)),pants=toon(any(PANTS)),hairM=toon(any(HAIR));
+  const body=new THREE.Group();g.add(body);
+  const legL=limb(.8,.075,pants),legR=limb(.8,.075,pants);legL.position.set(-.1,.82,0);legR.position.set(.1,.82,0);body.add(legL,legR);
+  for(const l of[legL,legR]){const shoe=new THREE.Mesh(new THREE.BoxGeometry(.13,.08,.24),toon(0x222222));shoe.position.set(0,-.8,.05);l.add(shoe)}
+  const torso=new THREE.Mesh(new THREE.CylinderGeometry(.2,.17,.65,14),shirt);torso.position.y=1.14;body.add(torso);
+  const shoulders=new THREE.Mesh(new THREE.SphereGeometry(.2,14,10),shirt);shoulders.scale.y=.5;shoulders.position.y=1.45;body.add(shoulders);
+  const armL=limb(.62,.055,shirt),armR=limb(.62,.055,shirt);armL.position.set(-.25,1.44,0);armR.position.set(.25,1.44,0);body.add(armL,armR);
+  for(const a of[armL,armR]){const hand=new THREE.Mesh(new THREE.SphereGeometry(.06,10,8),skin);hand.position.y=-.64;a.add(hand)}
+  const head=new THREE.Group();head.position.y=1.66;body.add(head);
+  const face=new THREE.Mesh(new THREE.SphereGeometry(.16,18,14),skin);head.add(face);
+  const hair=new THREE.Mesh(new THREE.SphereGeometry(.17,18,12,0,Math.PI*2,0,Math.PI*.55),hairM);hair.position.y=.02;hair.rotation.x=-.25;head.add(hair);
+  if(Math.random()<.4){const long=new THREE.Mesh(new THREE.CylinderGeometry(.16,.19,.38,14,1,true),hairM);long.material.side=THREE.DoubleSide;long.position.set(0,-.12,-.05);head.add(long)}
+  for(const x of[-.06,.06]){const e=new THREE.Mesh(new THREE.SphereGeometry(.022,8,6),noLine(new THREE.MeshBasicMaterial({color:0x1a1110})));e.position.set(x,.02,.148);head.add(e)}
+  if(Math.random()<.25){const cap=new THREE.Mesh(new THREE.CylinderGeometry(.17,.18,.1,16),toon(any(SHIRT)));cap.position.y=.12;head.add(cap);const brim=new THREE.Mesh(new THREE.BoxGeometry(.22,.02,.16),cap.material);brim.position.set(0,.08,.15);head.add(brim)}
+  const phone=new THREE.Mesh(new THREE.BoxGeometry(.08,.14,.015),toon(0x222222));phone.position.set(0,-.66,.05);phone.visible=false;armR.add(phone);
+  g.scale.setScalar(s);scene.add(g);
+  return{g,body,legL,legR,armL,armR,head,phone,t:Math.random()*10,state:'idle',timer:0,target:new THREE.Vector3(),face:0,speed:rnd(.9,1.3)}}
+const spots=ART.map((_,i)=>{const side=i%2===0?-1:1;return{z:START-Math.floor(i/2)*GAP-(side===1?GAP/2:0),side}});
+function lookSpot(){const s=any(spots);return{pos:new THREE.Vector3(s.side*rnd(ROPE-.9,ROPE-.35),0,s.z+rnd(-.5,.5)),face:s.side<0?-Math.PI/2:Math.PI/2}}
+const people=[];
+function startWalk(p){const s=lookSpot();p.state='walk';p.target.copy(s.pos);p.next=s.face}
+for(let i=0;i<10;i++){const p=makePerson();const s=lookSpot();p.g.position.copy(s.pos);p.g.rotation.y=s.face;p.state=any(['stare','photo','point','stare']);p.timer=rnd(2,10);people.push(p)}
+// chatting pairs and bench sitters
+for(let i=0;i<2;i++){const z=START-rnd(4,PER_SIDE*GAP-8),x=rnd(-1.6,1.6);for(const d of[-1,1]){const p=makePerson();p.g.position.set(x+d*.45,0,z);p.g.rotation.y=d>0?-Math.PI/2:Math.PI/2;p.state='chat';p.fixed=true;people.push(p)}}
+for(let z=START-GAP*3;z>HALL_END+6;z-=GAP*6){const p=makePerson();p.g.position.set(0,0,z+rnd(-.6,.6));p.g.rotation.y=Math.random()<.5?-Math.PI/2:Math.PI/2;p.state='sit';p.fixed=true;people.push(p)}
+const kid=makePerson();kid.g.scale.setScalar(.6);kid.g.position.set(0,0,START-6);kid.speed=2.4;kid.kid=true;startWalk(kid);people.push(kid);
+function pose(p,{legs=0,arms=0,armR=null,armL=null,head=0,sit=false}){
+  p.legL.rotation.x=sit?-1.5:legs;p.legR.rotation.x=sit?-1.5:-legs;p.body.position.y=sit?-.32:0;
+  p.armL.rotation.x=armL??-arms;p.armR.rotation.x=armR??arms;p.head.rotation.y=head}
+function updatePeople(dt){for(const p of people){p.t+=dt;const t=p.t;p.phone.visible=false;p.armL.rotation.z=0;p.armR.rotation.z=0;
+  if(p.state==='walk'){const d=p.target.clone().sub(p.g.position);d.y=0;const dist=d.length();
+    if(dist<.08){p.state=p.kid?'walk':any(['stare','stare','photo','point','stare']);p.timer=rnd(4,11);p.g.rotation.y=p.next;if(p.kid)startWalk(p);continue}
+    const want=Math.atan2(d.x,d.z);let dr=((want-p.g.rotation.y+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;p.g.rotation.y+=dr*Math.min(1,dt*6);
+    p.g.position.addScaledVector(d.normalize(),Math.min(dist,p.speed*dt));const sw=Math.sin(t*p.speed*6)*.55;
+    pose(p,{legs:sw,arms:sw*.8});p.body.position.y=Math.abs(Math.cos(t*p.speed*6))*.04;continue}
+  if(!p.fixed){p.timer-=dt;if(p.timer<=0){startWalk(p);continue}}
+  switch(p.state){
+    case'stare':pose(p,{armL:.25,armR:.25,head:Math.sin(t*.4)*.25});p.armL.rotation.z=.25;p.armR.rotation.z=-.25;p.head.rotation.x=-.12;break;
+    case'photo':pose(p,{armL:-.2,armR:-1.45,head:0});p.phone.visible=true;break;
+    case'point':pose(p,{armR:-1.3-Math.sin(t*2)*.12,armL:0,head:Math.sin(t*.8)*.2});break;
+    case'chat':pose(p,{armL:-.3-Math.max(0,Math.sin(t*2.2))*.6,armR:-.2-Math.max(0,Math.sin(t*1.7+1))*.7,head:Math.sin(t*1.3)*.2});p.body.position.y=Math.abs(Math.sin(t*3))*.015;break;
+    case'sit':pose(p,{sit:true,armL:-.5,armR:-.5,head:Math.sin(t*.3)*.5});break}}}
+// ---------- click the floor to walk (Street View style) ----------
+const ring=new THREE.Mesh(new THREE.RingGeometry(.28,.36,40),noLine(new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.85,depthWrite:false})));
+ring.rotation.x=-Math.PI/2;ring.position.y=.01;ring.visible=false;scene.add(ring);
+const ringDot=new THREE.Mesh(new THREE.CircleGeometry(.1,24),ring.material);ringDot.position.z=0;ring.add(ringDot);
+
+// ---------- controls ----------
+let yaw=0,pitch=0,drag=null,moved=0;const keys={};let tour=-1,tween=null;
+const el=renderer.domElement;
+el.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};moved=0;el.setPointerCapture(e.pointerId)});
+el.addEventListener('pointermove',e=>{if(!drag){hover(e);return}ring.visible=false;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;moved+=Math.abs(dx)+Math.abs(dy);
+  yaw+=dx*.0042;pitch=Math.max(-.9,Math.min(.9,pitch+dy*.0035));drag={x:e.clientX,y:e.clientY};if(moved>4){tween=null;tour=-1;cap.classList.remove('on')}});
+el.addEventListener('pointerup',e=>{if(drag&&moved<6)pick(e);drag=null});
+addEventListener('keydown',e=>{keys[e.code]=true;tween=null;tour=-1;hideHint();cap.classList.remove('on')});addEventListener('keyup',e=>keys[e.code]=false);
+const hold=(id,code)=>{const b=document.getElementById(id);b.addEventListener('pointerdown',e=>{e.preventDefault();keys[code]=true;tween=null;tour=-1});['pointerup','pointerleave','pointercancel'].forEach(t=>b.addEventListener(t,()=>keys[code]=false))};
+hold('fwd','KeyW');hold('back','KeyS');
+const ray=new THREE.Raycaster();
+function castAt(e){const v=new THREE.Vector2(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1);ray.setFromCamera(v,camera);
+  const hits=ray.intersectObjects([floor,...pieces.map(p=>p.art)]);return hits[0]}
+function hover(e){if(e.pointerType==='touch')return;const h=castAt(e);if(h&&h.object===floor){ring.visible=true;ring.position.set(h.point.x,.01,h.point.z);el.style.cursor='pointer'}else{ring.visible=false;el.style.cursor=h?'zoom-in':'grab'}}
+function pick(e){const hit=castAt(e);if(!hit)return;tour=-1;
+  if(hit.object===floor){const to=hit.point.clone();to.x=Math.max(-ROPE+.25,Math.min(ROPE-.25,to.x));to.z=Math.max(HALL_END+.8,Math.min(HALL_START-.6,to.z));to.y=EYE;
+    const dist=to.distanceTo(camera.position);tween={from:camera.position.clone(),to,yaw0:yaw,yaw1:yaw,pitch0:pitch,pitch1:0,t:0,dur:Math.min(2.2,.5+dist*.18)};cap.classList.remove('on');hideHint()}
+  else visit(hit.object.userData.piece)}
+const cap=document.getElementById('cap');function showCap(p){if(!p.info)return;cap.querySelector('b').textContent=p.info[0];cap.querySelector('span').textContent=p.info[1];cap.classList.add('on')}
+function visit(p){showCap(p);const n=new THREE.Vector3(0,0,1).applyQuaternion(p.group.quaternion);const vt=Math.tan(THREE.MathUtils.degToRad(camera.fov/2)),ht=vt*camera.aspect;const d=Math.min(W*2-1.4,Math.max(1.6,(p.h+.5)/(2*vt),(p.w+.5)/(2*ht)));
+  const to=p.group.position.clone().addScaledVector(n,d);to.y=EYE;
+  const targetYaw=Math.atan2(n.x,n.z);let dy=((targetYaw-yaw+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;
+  tween={from:camera.position.clone(),to,yaw0:yaw,yaw1:yaw+dy,pitch0:pitch,pitch1:Math.atan2(p.group.position.y-EYE,d)*.9,t:0,dur:1.6};
+  if(p.full&&!p.loadedFull){p.loadedFull=true;loader.load(p.full,t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=maxAniso;const old=p.art.material.map;p.art.material.map=t;p.art.material.needsUpdate=true;old&&old.dispose()})}hideHint()}
+const ordered=()=>pieces.slice().sort((a,b)=>b.group.position.z-a.group.position.z||a.group.position.x-b.group.position.x);
+document.getElementById('tour').onclick=()=>{tour=0;visit(ordered()[0]);tourWait=0};
+let tourWait=0;
+const hint=document.getElementById('hint');let hintTimer=setTimeout(hideHint,12000);function hideHint(){hint.style.opacity=0}
+
+// ---------- loop ----------
+const clock=new THREE.Clock();const vel=new THREE.Vector3();
+function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+function frame(){const dt=Math.min(clock.getDelta(),.05);updatePeople(dt);ring.scale.setScalar(1+Math.sin(clock.elapsedTime*4)*.06);
+  if(tween){tween.t+=dt/tween.dur;const k=ease(Math.min(tween.t,1));camera.position.lerpVectors(tween.from,tween.to,k);
+    yaw=tween.yaw0+(tween.yaw1-tween.yaw0)*k;pitch=tween.pitch0+(tween.pitch1-tween.pitch0)*k;
+    if(tween.t>=1){tween=null;if(tour>=0)tourWait=4.5}}
+  else if(tour>=0){tourWait-=dt;if(tourWait<=0){const list=ordered();tour=(tour+1)%list.length;visit(list[tour])}}
+  else{const f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0),s=(keys.KeyD?1:0)-(keys.KeyA?1:0);
+    if(keys.ArrowLeft)yaw-=dt*1.8;if(keys.ArrowRight)yaw+=dt*1.8;
+    const dir=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));
+    const want=dir.multiplyScalar(f).add(right.multiplyScalar(s));if(want.lengthSq())want.normalize().multiplyScalar(3.2);
+    vel.lerp(want,1-Math.exp(-dt*8));camera.position.addScaledVector(vel,dt)}
+  // keep inside the hall and out of the intro panel
+  const p=camera.position;p.x=Math.max(-ROPE+.25,Math.min(ROPE-.25,p.x));p.z=Math.max(HALL_END+.8,Math.min(HALL_START-.6,p.z));
+  if(Math.abs(p.z-4.2)<.75&&Math.abs(p.x)<3.3){p.z=p.z>4.2?4.95:3.45}
+  if(!tween)p.y+= (EYE+Math.sin(clock.elapsedTime*7)*(vel.length()>.4?.012:0)-p.y)*.2;
+  camera.rotation.set(pitch,yaw,0,'YXZ');
+  effect.render(scene,camera);requestAnimationFrame(frame)}
+
+// ---------- loading ----------
+const bar=document.querySelector('#bar i'),enter=document.getElementById('enter'),ld=document.getElementById('loader');
+manager.onProgress=(u,l,t)=>bar.style.width=(l/t*100)+'%';
+manager.onLoad=()=>{bar.style.width='100%';enter.classList.add('ready')};
+enter.onclick=()=>{ld.style.opacity=0;setTimeout(()=>ld.remove(),800)};
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);effect.setSize(innerWidth,innerHeight)});
+document.fonts.ready.then(()=>frame());
 </script>
 </body>
 </html>
