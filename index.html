@@ -28,12 +28,12 @@
   #links a,#links button{color:#fff3dc;text-decoration:none;font:600 12px Inter,sans-serif;padding:8px 14px;border:2px solid #3b1420;border-radius:999px;background:#7d2238;backdrop-filter:blur(6px);cursor:pointer;letter-spacing:.04em}
   #links a:hover,#links button:hover{background:#c2203a}
   #links #tour{background:#f0b53c;color:#3b1420}
+  #links #backBtn:disabled{opacity:.4;cursor:default}
   #hint{bottom:20px;left:50%;transform:translateX(-50%);color:#3b1420;background:rgba(255,246,226,.85);padding:6px 14px;border-radius:999px;font-size:12px;letter-spacing:.06em;text-align:center;transition:opacity 1s;text-shadow:0 1px 6px rgba(0,0,0,.8)}
   #cap{bottom:26px;left:50%;transform:translateX(-50%);width:min(560px,86vw);text-align:center;opacity:0;transition:opacity .6s;background:#fff6e2;color:#3b1420;padding:14px 20px;border:3px solid #3b1420;border-radius:14px;box-shadow:5px 5px 0 #3b1420}
   #cap.on{opacity:1}#cap b{display:block;font:600 24px/1.2 "Cormorant Garamond",serif;margin-bottom:4px}#cap span{color:#5a4038;font-size:13px}
   #touch{position:fixed;bottom:22px;left:22px;z-index:10;display:none;gap:10px}
   #touch button{width:58px;height:58px;border-radius:50%;border:1px solid rgba(239,233,223,.4);background:rgba(13,12,11,.5);color:#efe9df;font-size:22px}
-  @media (pointer:coarse){#touch{display:flex}}
   @media (max-width:640px){#links a{display:none}}
 </style>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
@@ -47,14 +47,15 @@
 </div>
 <div class="hud" id="brand">Shikhar Bhandari</div>
 <div class="hud" id="links">
+  <button id="backBtn" disabled>← Back</button>
   <button id="tour">Guided tour</button>
   <a href="https://www.behance.net/shikharbhandari1" target="_blank" rel="noopener">Behance</a>
   <a href="https://www.artstation.com/shikhar2412" target="_blank" rel="noopener">ArtStation</a>
   <a href="https://www.deviantart.com/shikharb" target="_blank" rel="noopener">DeviantArt</a>
 </div>
-<div class="hud" id="hint">Drag to look around · Click the floor or the arrows to take a step · Click a painting to step closer · or use W A S D</div>
+<div class="hud" id="hint">Drag to look around 360° · Click the circles on the floor to move · Click a painting to walk up to it · Back button or Backspace to return</div>
 <div class="hud" id="cap"><b></b><span></span></div>
-<div id="touch"><button id="fwd" aria-label="Walk forward">▲</button><button id="back" aria-label="Walk back">▼</button></div>
+
 
 <script type="module">
 import * as THREE from 'three';
@@ -119,7 +120,7 @@ const INFO={
 'panda':['Panda','A small hand-sculpted panda with pink cheeks.'],
 'spider-keychain':['Spider Keychain','A miniature Spider-Man head, made into a keychain.']};
 
-const W=6, H=5.6, GAP=5.2, START=-2, EYE=1.65, ART_Y=2.35, ROPE=W-1.3;
+const ART_X=3.0, W=6, H=5.6, GAP=5.2, START=-2, EYE=1.65, ART_Y=2.35, ROPE=W-1.3;
 const PER_SIDE=Math.ceil(ART.length/2), HALL_END=START-PER_SIDE*GAP-4, HALL_START=12;
 
 const renderer=new THREE.WebGLRenderer({antialias:true});
@@ -213,16 +214,24 @@ function hang(src,{x,z,side,maxW=2.2,maxH=2.45,y=ART_Y,full=null,info=null,slug=
   const inner=new THREE.Mesh(new THREE.BoxGeometry(1,1,.16),goldDark);inner.position.z=0;
   const pool=new THREE.Mesh(new THREE.PlaneGeometry(1,1),noLine(new THREE.MeshBasicMaterial({map:poolTex,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:.4})));pool.position.z=.004;
   group.add(pool,frame,inner,mat,art);
+  const ped=new THREE.Group();ped.position.set(x,0,z);scene.add(ped);
+  const base=new THREE.Mesh(new THREE.CylinderGeometry(.5,.6,.14,28),gold);base.position.y=.07;ped.add(base);
+  const top=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.04,28),toon(0x2b3440));top.position.y=.16;ped.add(top);
+  const glow=new THREE.Mesh(new THREE.CircleGeometry(.36,32),noLine(new THREE.MeshBasicMaterial({color:0xfff1b8,toneMapped:false})));glow.rotation.x=-Math.PI/2;glow.position.y=.185;ped.add(glow);
+  const cone=new THREE.Mesh(new THREE.CylinderGeometry(.9,.36,1,32,1,true),noLine(new THREE.MeshBasicMaterial({color:0xfff1b8,transparent:true,opacity:.08,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,toneMapped:false})));ped.add(cone);
+  const shadow=new THREE.Mesh(new THREE.CircleGeometry(1,32),noLine(new THREE.MeshBasicMaterial({color:0x3b1420,transparent:true,opacity:.18,depthWrite:false})));shadow.rotation.x=-Math.PI/2;shadow.position.y=.01;shadow.scale.set(1.3,.35,1);ped.add(shadow);
+  group.userData.float={y,phase:Math.random()*6.28,cone};
   loader.load(src,t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=maxAniso;artMat.map=t;artMat.color.set(0xffffff);artMat.needsUpdate=true;
     const a=t.image.width/t.image.height;let w=maxW,h=w/a;if(h>maxH){h=maxH;w=h*a}
     const m=Math.min(w,h)*.09;art.scale.set(w,h,1);mat.scale.set(w+m*2,h+m*2,1);inner.scale.set(w+m*2+.08,h+m*2+.08,1);frame.scale.set(w+m*2+.32,h+m*2+.32,1);
-    pool.scale.set((w+m*2)*2,(h+m*2)*1.8,1);pool.position.y=.2;
+    pool.scale.set((w+m*2)*1.7,(h+m*2)*1.5,1);pool.position.y=0;pool.position.z=-.08;pool.material.opacity=.55;
+    const c=group.userData.float.cone;c.scale.y=y-h/2-m-.35;c.position.y=.19+c.scale.y/2;
     if(info){const pl=new THREE.Mesh(new THREE.BoxGeometry(.6,.38,.03),[gold,gold,gold,gold,toon(0xffffff,plaqueTex(...info)),gold]);
       pl.position.set(w/2+m+.62,1.35-y,.02);group.add(pl)}
     const p={group,art,w:w+m*2+.32,h:h+m*2+.32,full,info,slug,loadedFull:false};pieces.push(p);art.userData.piece=p});
   return group}
 ART.forEach((slug,i)=>{const side=i%2===0?-1:1;const z=START-Math.floor(i/2)*GAP-(side===1?GAP/2:0);
-  hang(`images/thumb/${slug}.jpg`,{x:side*(W-.08),z,side:side===-1?Math.PI/2:-Math.PI/2,full:`images/full/${slug}.jpg`,info:INFO[slug],slug})});
+  hang(`images/thumb/${slug}.jpg`,{x:side*ART_X,z,side:side===-1?Math.PI/2:-Math.PI/2,full:`images/full/${slug}.jpg`,info:INFO[slug],slug})});
 
 // ---------- entrance: the artist ----------
 const intro=new THREE.Group();intro.position.set(0,0,4.2);scene.add(intro);
@@ -258,7 +267,7 @@ const end=textPanel(6,1.6,(g,w,h)=>{const s=w/6/100;g.textAlign='center';g.fillS
   g.fillStyle='#f2c85b';g.font=`600 ${4.6*s}px Inter, sans-serif`;g.fillText('COMMISSIONS  ·  BEHANCE / SHIKHARBHANDARI1  ·  ARTSTATION / SHIKHAR2412',w/2,48*s)});
 end.position.set(0,2.8,HALL_END+.02);scene.add(end);
 // benches
-for(let z=START-GAP*3;z>HALL_END+6;z-=GAP*6){const g=new THREE.Group();g.position.set(0,0,z);scene.add(g);
+for(let z=START-GAP*3;z>HALL_END+6;z-=GAP*6){const g=new THREE.Group();g.position.set(-1.9,0,z);scene.add(g);
   const cush=new THREE.Mesh(new THREE.BoxGeometry(1,.22,2.6),toon(0xc2203a));cush.position.y=.5;g.add(cush);
   for(const [x,zz] of [[-.38,-1.1],[.38,-1.1],[-.38,1.1],[.38,1.1]]){const l=new THREE.Mesh(new THREE.CylinderGeometry(.06,.05,.4,10),gold);l.position.set(x,.2,zz);g.add(l)}}
 
@@ -284,13 +293,13 @@ function makePerson(){const g=new THREE.Group(),s=rnd(.82,1.04),skin=toon(any(SK
   g.scale.setScalar(s);scene.add(g);
   return{g,body,legL,legR,armL,armR,head,phone,t:Math.random()*10,state:'idle',timer:0,target:new THREE.Vector3(),face:0,speed:rnd(.9,1.3)}}
 const spots=ART.map((_,i)=>{const side=i%2===0?-1:1;return{z:START-Math.floor(i/2)*GAP-(side===1?GAP/2:0),side}});
-function lookSpot(){const s=any(spots);return{pos:new THREE.Vector3(s.side*rnd(ROPE-.9,ROPE-.35),0,s.z+rnd(-.5,.5)),face:s.side<0?-Math.PI/2:Math.PI/2}}
+function lookSpot(){const s=any(spots);return{pos:new THREE.Vector3(s.side*rnd(1.2,1.8),0,s.z+(Math.random()<.5?-1:1)*rnd(1.7,2.4)),face:s.side<0?-Math.PI/2:Math.PI/2}}
 const people=[];
 function startWalk(p){const s=lookSpot();p.state='walk';p.target.copy(s.pos);p.next=s.face}
 for(let i=0;i<10;i++){const p=makePerson();const s=lookSpot();p.g.position.copy(s.pos);p.g.rotation.y=s.face;p.state=any(['stare','photo','point','stare']);p.timer=rnd(2,10);people.push(p)}
 // chatting pairs and bench sitters
-for(let i=0;i<2;i++){const z=START-rnd(4,PER_SIDE*GAP-8),x=rnd(-1.6,1.6);for(const d of[-1,1]){const p=makePerson();p.g.position.set(x+d*.45,0,z);p.g.rotation.y=d>0?-Math.PI/2:Math.PI/2;p.state='chat';p.fixed=true;people.push(p)}}
-for(let z=START-GAP*3;z>HALL_END+6;z-=GAP*6){const p=makePerson();p.g.position.set(0,0,z+rnd(-.6,.6));p.g.rotation.y=Math.random()<.5?-Math.PI/2:Math.PI/2;p.state='sit';p.fixed=true;people.push(p)}
+for(let i=0;i<2;i++){const z=START-(Math.floor(rnd(2,ART.length-3))+.5)*GAP/2,x=(i%2?1:-1)*1.9;for(const d of[-1,1]){const p=makePerson();p.g.position.set(x+d*.45,0,z);p.g.rotation.y=d>0?-Math.PI/2:Math.PI/2;p.state='chat';p.fixed=true;people.push(p)}}
+for(let z=START-GAP*3;z>HALL_END+6;z-=GAP*6){const p=makePerson();p.g.position.set(-1.9,0,z+rnd(-.6,.6));p.g.rotation.y=Math.random()<.5?-Math.PI/2:Math.PI/2;p.state='sit';p.fixed=true;people.push(p)}
 const kid=makePerson();kid.g.scale.setScalar(.6);kid.g.position.set(0,0,START-6);kid.speed=2.4;kid.kid=true;startWalk(kid);people.push(kid);
 function pose(p,{legs=0,arms=0,armR=null,armL=null,head=0,sit=false}){
   p.legL.rotation.x=sit?-1.5:legs;p.legR.rotation.x=sit?-1.5:-legs;p.body.position.y=sit?-.32:0;
@@ -308,21 +317,6 @@ function updatePeople(dt){for(const p of people){p.t+=dt;const t=p.t;p.phone.vis
     case'point':pose(p,{armR:-1.3-Math.sin(t*2)*.12,armL:0,head:Math.sin(t*.8)*.2});break;
     case'chat':pose(p,{armL:-.3-Math.max(0,Math.sin(t*2.2))*.6,armR:-.2-Math.max(0,Math.sin(t*1.7+1))*.7,head:Math.sin(t*1.3)*.2});p.body.position.y=Math.abs(Math.sin(t*3))*.015;break;
     case'sit':pose(p,{sit:true,armL:-.5,armR:-.5,head:Math.sin(t*.3)*.5});break}}}
-// ---------- click the floor to walk (Street View style) ----------
-const ring=new THREE.Mesh(new THREE.RingGeometry(.28,.36,40),noLine(new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.85,depthWrite:false})));
-ring.rotation.x=-Math.PI/2;ring.position.y=.01;ring.visible=false;scene.add(ring);
-const STEP=2.6;
-const arrowShape=new THREE.Shape();arrowShape.moveTo(0,.42);arrowShape.lineTo(.42,0);arrowShape.lineTo(.22,0);arrowShape.lineTo(.22,-.32);arrowShape.lineTo(-.22,-.32);arrowShape.lineTo(-.22,0);arrowShape.lineTo(-.42,0);arrowShape.closePath();
-const arrowMat=noLine(new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.75,depthWrite:false}));
-const arrows=[1].map(d=>{const a=new THREE.Mesh(new THREE.ShapeGeometry(arrowShape),arrowMat.clone());a.rotation.x=-Math.PI/2;a.userData.dir=d;scene.add(a);return a});
-function placeArrows(){const dir=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));arrows.forEach(a=>{const d=a.userData.dir;
-  a.position.set(camera.position.x+dir.x*3.1*d,.012,camera.position.z+dir.z*3.1*d);a.scale.setScalar(1.5);a.rotation.z=yaw+(d<0?Math.PI:0);a.material.opacity=a.userData.hot?.95:.6})}
-function stepTo(point){const from=camera.position.clone();const v=new THREE.Vector3(point.x-from.x,0,point.z-from.z);const len=v.length();if(len<.05)return;
-  v.multiplyScalar(Math.min(STEP,len)/len);const to=from.clone().add(v);to.x=Math.max(-ROPE+.25,Math.min(ROPE-.25,to.x));to.z=Math.max(HALL_END+.8,Math.min(HALL_START-.6,to.z));to.y=EYE;
-  tween={from,to,yaw0:yaw,yaw1:yaw,pitch0:pitch,pitch1:pitch*.5,t:0,dur:.75};hideHolo();hideHint()}
-const ringDot=new THREE.Mesh(new THREE.CircleGeometry(.1,24),ring.material);ringDot.position.z=0;ring.add(ringDot);
-
-
 // ---------- hologram label ----------
 const HOLO_W=1.5,HOLO_H=.95;
 const holoCanvas=document.createElement('canvas');holoCanvas.width=1024;holoCanvas.height=650;
@@ -362,58 +356,80 @@ function animHolo(dt,time){if(!holo.visible)return;holoT=holoOn?Math.min(1,holoT
   const flick=.82+Math.random()*.1+(Math.random()<.03?-.4:0);holoPanel.material.opacity=k*flick;beam.material.opacity=.12*k;
   sweep.position.y=HOLO_H/2-((time*.5)%1)*HOLO_H;sweep.material.opacity=.35*k}
 
-// ---------- controls ----------
-let yaw=0,pitch=0,drag=null,moved=0;const keys={};let tour=-1,tween=null;
-const el=renderer.domElement;
+// ---------- controls: look around freely, move only between points ----------
+let yaw=0,pitch=0,drag=null,moved=0,tour=-1,tween=null,tourWait=0;
+const el=renderer.domElement,backBtn=document.getElementById('backBtn');
+// ---------- Street View navigation graph ----------
+const NODES=[];const addNode=(x,z,piece=null)=>{const n={id:NODES.length,pos:new THREE.Vector3(x,EYE,z),links:new Set(),piece};NODES.push(n);return n};
+const link=(a,b)=>{if(a&&b&&a!==b){a.links.add(b);b.links.add(a)}};
+const N=ART.length,artZ=i=>START-i*GAP/2,artSide=i=>i%2===0?-1:1;
+const entry=addNode(0,10.5),eL=addNode(-3.7,7.4),eR=addNode(3.7,7.4),gL=addNode(-3.7,2.4),gR=addNode(3.7,2.4);
+link(entry,eL);link(entry,eR);link(eL,gL);link(eR,gR);
+const center=[],view=[];
+for(let i=0;i<N;i++){center.push(addNode(0,artZ(i)));const s=artSide(i);view.push(addNode(-s*.45,artZ(i)+(s<0?-.85:.85),i))}
+const lastZ=artZ(N-1)-3.2;if(lastZ>HALL_END+1.2){const e=addNode(0,lastZ);link(center[N-1],e)}
+link(gL,center[0]);link(gR,center[0]);link(gL,view[0]);link(gR,view[1]);
+for(let i=0;i<N;i++){link(center[i],center[i+1]);link(center[i],view[i]);link(view[i],center[i-1]);link(view[i],center[i+1]);link(view[i],view[i+2])}
+// ground markers: a soft disc with a chevron pointing the way
+const chev=new THREE.Shape();chev.moveTo(-.16,-.06);chev.lineTo(0,.1);chev.lineTo(.16,-.06);chev.lineTo(.16,-.13);chev.lineTo(0,.03);chev.lineTo(-.16,-.13);chev.closePath();
+const chevGeo=new THREE.ShapeGeometry(chev),discGeo=new THREE.CircleGeometry(.34,40),rimGeo=new THREE.RingGeometry(.3,.36,40);
+const markers=NODES.map(n=>{const g=new THREE.Group();g.position.set(n.pos.x,.015,n.pos.z);g.visible=false;scene.add(g);
+  const mk=(geo,op)=>{const m=new THREE.Mesh(geo,noLine(new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:op,depthWrite:false,toneMapped:false})));m.rotation.x=-Math.PI/2;m.userData.node=n;m.userData.base=op;g.add(m);return m};
+  const disc=mk(discGeo,.22),rim=mk(rimGeo,.75),arrow=mk(chevGeo,.9);arrow.position.y=.002;g.userData={disc,rim,arrow,node:n};return g});
+const markerHits=markers.flatMap(g=>[g.userData.disc,g.userData.rim]);
+let cur=entry;const history=[];let hot=null;
+function refreshMarkers(){markers.forEach(g=>g.visible=false);if(tween)return;
+  cur.links.forEach(n=>{if(n.pos.distanceTo(cur.pos)>7.5)return;const g=markers[n.id];g.visible=true;
+    g.userData.arrow.rotation.z=Math.atan2(n.pos.x-cur.pos.x,-(n.pos.z-cur.pos.z))*-1})}
+function setHot(n){markers.forEach(g=>{const on=g.userData.node===n;g.scale.setScalar(on?1.2:1);['disc','rim','arrow'].forEach(k=>g.userData[k].material.opacity=g.userData[k].userData.base*(on?1.4:1))})}
+function goTo(n,{back=false}={}){if(!n||n===cur||tween)return;if(!back)history.push(cur);
+  const from=camera.position.clone(),to=n.pos.clone();const dir=new THREE.Vector3().subVectors(to,from);dir.y=0;
+  let targetYaw=Math.abs(dir.z)<Math.abs(dir.x)*1.2?(dir.z<=0?0:Math.PI):Math.atan2(-dir.x,-dir.z);let pitch1=pitch;
+  if(n.piece!==null){const p=pieces.find(q=>q.slug===ART[n.piece]);if(p){const nn=new THREE.Vector3(0,0,1).applyQuaternion(p.group.quaternion);targetYaw=Math.atan2(nn.x,nn.z);pitch1=.08}}
+  if(back&&n.piece===null)targetYaw=Math.abs(dir.z)<Math.abs(dir.x)*1.2?(dir.z<=0?Math.PI:0):Math.atan2(dir.x,dir.z);
+  let dy=((targetYaw-yaw+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;
+  hideHolo();cur=n;tween={from,to,yaw0:yaw,yaw1:yaw+dy,pitch0:pitch,pitch1,t:0,dur:Math.min(1.3,.55+from.distanceTo(to)*.09)};
+  backBtn.disabled=!history.length;hideHint()}
+function arrived(){if(cur.piece!==null){const p=pieces.find(q=>q.slug===ART[cur.piece]);if(p){showHolo(p);
+    if(p.full&&!p.loadedFull){p.loadedFull=true;loader.load(p.full,t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=maxAniso;const old=p.art.material.map;p.art.material.map=t;p.art.material.needsUpdate=true;old&&old.dispose()})}}}}
+function goBack(){if(tween||!history.length)return;tour=-1;goTo(history.pop(),{back:true})}
+
 el.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};moved=0;el.setPointerCapture(e.pointerId)});
-el.addEventListener('pointermove',e=>{if(!drag){hover(e);return}ring.visible=false;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;moved+=Math.abs(dx)+Math.abs(dy);
-  yaw+=dx*.0042;pitch=Math.max(-.9,Math.min(.9,pitch+dy*.0035));drag={x:e.clientX,y:e.clientY};if(moved>4){tween=null;tour=-1;hideHolo()}});
-el.addEventListener('pointerup',e=>{if(drag&&moved<6)pick(e);drag=null});
-addEventListener('keydown',e=>{keys[e.code]=true;tween=null;tour=-1;hideHint();hideHolo()});addEventListener('keyup',e=>keys[e.code]=false);
-const hold=(id,code)=>{const b=document.getElementById(id);b.addEventListener('pointerdown',e=>{e.preventDefault();keys[code]=true;tween=null;tour=-1});['pointerup','pointerleave','pointercancel'].forEach(t=>b.addEventListener(t,()=>keys[code]=false))};
-hold('fwd','KeyW');hold('back','KeyS');
+el.addEventListener('pointermove',e=>{if(!drag){hover(e);return}const dx=e.clientX-drag.x,dy=e.clientY-drag.y;moved+=Math.abs(dx)+Math.abs(dy);
+  yaw+=dx*.0042;pitch=Math.max(-1.25,Math.min(1.25,pitch+dy*.0035));drag={x:e.clientX,y:e.clientY};el.style.cursor='grabbing';if(moved>4){tour=-1}});
+el.addEventListener('pointerup',e=>{if(drag&&moved<6)pick(e);drag=null;el.style.cursor='grab'});
+addEventListener('keydown',e=>{if(e.code==='Backspace'){e.preventDefault();goBack()}if(e.code==='ArrowLeft')yaw+=.12;if(e.code==='ArrowRight')yaw-=.12;
+  if(e.code==='ArrowUp')pitch=Math.min(1.25,pitch+.08);if(e.code==='ArrowDown')pitch=Math.max(-1.25,pitch-.08)});
+el.addEventListener('wheel',e=>{camera.fov=Math.max(35,Math.min(75,camera.fov+e.deltaY*.03));camera.updateProjectionMatrix()},{passive:true});
+backBtn.onclick=goBack;
 const ray=new THREE.Raycaster();
 function castAt(e){const v=new THREE.Vector2(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1);ray.setFromCamera(v,camera);
-  const hits=ray.intersectObjects([...arrows,floor,...pieces.map(p=>p.art)]);return hits[0]}
-function hover(e){if(e.pointerType==='touch')return;const h=castAt(e);arrows.forEach(a=>a.userData.hot=h&&h.object===a);
-  if(h&&(h.object===floor||arrows.includes(h.object))){const c=camera.position,v=new THREE.Vector3(h.point.x-c.x,0,h.point.z-c.z),l=v.length();
-    if(arrows.includes(h.object)){ring.visible=false}else{v.multiplyScalar(Math.min(STEP,l)/Math.max(l,1e-6));ring.visible=true;ring.position.set(c.x+v.x,.01,c.z+v.z)}el.style.cursor='pointer'}
-  else{ring.visible=false;el.style.cursor=h?'zoom-in':'grab'}}
-function pick(e){const hit=castAt(e);if(!hit)return;tour=-1;
-  if(arrows.includes(hit.object)){const d=hit.object.userData.dir;const c=camera.position;stepTo(new THREE.Vector3(c.x-Math.sin(yaw)*STEP*d,0,c.z-Math.cos(yaw)*STEP*d));ring.visible=false}
-  else if(hit.object===floor){stepTo(hit.point);ring.visible=false}
-  else visit(hit.object.userData.piece)}
-const cap=document.getElementById('cap');function showCap(p){showHolo(p)}
-function visit(p){showCap(p);const n=new THREE.Vector3(0,0,1).applyQuaternion(p.group.quaternion);const vt=Math.tan(THREE.MathUtils.degToRad(camera.fov/2)),ht=vt*camera.aspect;const tw=p.w+HOLO_W+.6;const d=Math.min(W*2-1.4,Math.max(2.2,(p.h+.5)/(2*vt),(tw+.3)/(2*ht)));
-  const rr=new THREE.Vector3(1,0,0).applyQuaternion(p.group.quaternion);
-  const to=p.group.position.clone().addScaledVector(rr,(HOLO_W+.15)/2).addScaledVector(n,d);to.y=EYE;
-  const targetYaw=Math.atan2(n.x,n.z);let dy=((targetYaw-yaw+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;
-  tween={from:camera.position.clone(),to,yaw0:yaw,yaw1:yaw+dy,pitch0:pitch,pitch1:Math.atan2(p.group.position.y-EYE,d)*.9,t:0,dur:1.6};
-  if(p.full&&!p.loadedFull){p.loadedFull=true;loader.load(p.full,t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=maxAniso;const old=p.art.material.map;p.art.material.map=t;p.art.material.needsUpdate=true;old&&old.dispose()})}hideHint()}
-const ordered=()=>pieces.slice().sort((a,b)=>b.group.position.z-a.group.position.z||a.group.position.x-b.group.position.x);
-document.getElementById('tour').onclick=()=>{tour=0;visit(ordered()[0]);tourWait=0};
-let tourWait=0;
-const hint=document.getElementById('hint');let hintTimer=setTimeout(hideHint,12000);function hideHint(){hint.style.opacity=0}
+  return ray.intersectObjects([...markerHits.filter(m=>m.parent.visible),floor,...pieces.map(p=>p.art)])[0]}
+function targetOf(h){if(!h)return null;if(h.object.userData.node)return h.object.userData.node;
+  if(h.object===floor){let best=null,bd=2.2;cur.links.forEach(n=>{if(!markers[n.id].visible)return;const d=Math.hypot(n.pos.x-h.point.x,n.pos.z-h.point.z);if(d<bd){bd=d;best=n}});return best}
+  return null}
+function hover(e){if(e.pointerType==='touch'||tween)return;const h=castAt(e);const n=targetOf(h);if(n!==hot){hot=n;setHot(n)}
+  el.style.cursor=n?'pointer':(h&&h.object.userData.piece?'zoom-in':'grab')}
+function pick(e){const h=castAt(e);if(!h)return;tour=-1;const n=targetOf(h);if(n){goTo(n);return}
+  if(h.object.userData.piece){const i=ART.indexOf(h.object.userData.piece.slug);if(view[i]===cur)arrived();else goTo(view[i])}}
+const visit=p=>goTo(view[ART.indexOf(p.slug)]);
+document.getElementById('tour').onclick=()=>{tour=0;if(cur===view[0])arrived(),tourWait=5;else goTo(view[0])};
+const hint=document.getElementById('hint');setTimeout(hideHint,14000);function hideHint(){hint.style.opacity=0}
 
 // ---------- loop ----------
-const clock=new THREE.Clock();const vel=new THREE.Vector3();
+const clock=new THREE.Clock();
 function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
-function frame(){const dt=Math.min(clock.getDelta(),.05);updatePeople(dt);animHolo(dt,clock.elapsedTime);ring.scale.setScalar(1+Math.sin(clock.elapsedTime*4)*.06);
+function frame(){const dt=Math.min(clock.getDelta(),.05);updatePeople(dt);const T=clock.elapsedTime;
+  for(const p of pieces){const f=p.group.userData.float;p.group.position.y=f.y+Math.sin(T*.9+f.phase)*.07;p.group.rotation.z=Math.sin(T*.6+f.phase)*.012}animHolo(dt,clock.elapsedTime);
   if(tween){tween.t+=dt/tween.dur;const k=ease(Math.min(tween.t,1));camera.position.lerpVectors(tween.from,tween.to,k);
     yaw=tween.yaw0+(tween.yaw1-tween.yaw0)*k;pitch=tween.pitch0+(tween.pitch1-tween.pitch0)*k;
-    if(tween.t>=1){tween=null;if(tour>=0)tourWait=4.5}}
-  else if(tour>=0){tourWait-=dt;if(tourWait<=0){const list=ordered();tour=(tour+1)%list.length;visit(list[tour])}}
-  else{const f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0),s=(keys.KeyD?1:0)-(keys.KeyA?1:0);
-    if(keys.ArrowLeft)yaw-=dt*1.8;if(keys.ArrowRight)yaw+=dt*1.8;
-    const dir=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw)),right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));
-    const want=dir.multiplyScalar(f).add(right.multiplyScalar(s));if(want.lengthSq())want.normalize().multiplyScalar(3.2);
-    vel.lerp(want,1-Math.exp(-dt*8));camera.position.addScaledVector(vel,dt)}
-  // keep inside the hall and out of the intro panel
-  const p=camera.position;p.x=Math.max(-ROPE+.25,Math.min(ROPE-.25,p.x));p.z=Math.max(HALL_END+.8,Math.min(HALL_START-.6,p.z));
-  if(Math.abs(p.z-4.2)<.75&&Math.abs(p.x)<3.3){p.z=p.z>4.2?4.95:3.45}
-  if(!tween)p.y+= (EYE+Math.sin(clock.elapsedTime*7)*(vel.length()>.4?.012:0)-p.y)*.2;
-  camera.rotation.set(pitch,yaw,0,'YXZ');placeArrows();arrows.forEach(a=>a.visible=!tween&&tour<0);
+    camera.fov=62-7*Math.sin(Math.PI*k);camera.updateProjectionMatrix();
+    if(tween.t>=1){tween=null;camera.position.copy(cur.pos);refreshMarkers();setHot(hot=null);arrived();if(tour>=0)tourWait=5}}
+  else if(tour>=0){tourWait-=dt;if(tourWait<=0){tour=(tour+1)%N;goTo(view[tour])}}
+  if(tween)markers.forEach(g=>g.visible=false);
+  camera.rotation.set(pitch,yaw,0,'YXZ');
   effect.render(scene,camera);requestAnimationFrame(frame)}
+refreshMarkers();
 
 // ---------- loading ----------
 const bar=document.querySelector('#bar i'),enter=document.getElementById('enter'),ld=document.getElementById('loader');
